@@ -23,11 +23,8 @@ export const Hero = ({ content, lang, onNavigate }) => {
     <section
       id="top"
       ref={sectionRef}
-      className="relative min-h-[100svh] flex flex-col justify-center pt-28 pb-14 overflow-hidden bg-[var(--bg-base)]"
+      className="relative min-h-[100svh] flex flex-col justify-center pt-28 pb-14 overflow-hidden bg-transparent"
     >
-      {/* Architectural Grid Backdrop */}
-      <div className="absolute inset-0 grid-backdrop pointer-events-none opacity-60" />
-
       {/* Ambient Golden Parallax Orbs */}
       <motion.div
         style={{ y: orbTopY }}
@@ -187,11 +184,9 @@ export const Hero = ({ content, lang, onNavigate }) => {
               {/* Portrait Frame (swap placeholder block with your <img> anytime) */}
               <div className="surface-card relative rounded-[2rem] p-2.5 bg-[var(--bg-surface)]/85 border border-gold-base/35 shadow-2xl">
                 <div className="relative aspect-[4/5] w-full rounded-[1.5rem] overflow-hidden bg-gradient-to-b from-charcoal-light via-charcoal-base to-[#111317] flex flex-col items-center justify-center border border-[var(--border-subtle)]">
-                  {/* Subtle grid texture */}
-                  <div className="absolute inset-0 grid-backdrop opacity-30 pointer-events-none" />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-1/4 inset-x-0 mx-auto w-56 h-56 rounded-full bg-gold-base/15 blur-3xl"
+                    className="pointer-events-none absolute top-1/4 inset-x-0 mx-auto w-56 h-56 rounded-full bg-gold-base/12 blur-3xl"
                   />
 
                   <div className="relative z-10 flex flex-col items-center text-center px-6">

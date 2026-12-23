@@ -9,6 +9,7 @@ import { Projects } from './components/Projects';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { ProjectModal } from './components/ProjectModal';
+import { ConstellationBackground } from './components/ConstellationBackground';
 
 function App() {
   const [lang, setLang] = useState(() => {
@@ -120,30 +121,34 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div
-        className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] selection:bg-gold-base/30"
+        className="relative min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] selection:bg-gold-base/30"
         dir={lang === 'ar' ? 'rtl' : 'ltr'}
       >
-        <Navbar
-          lang={lang}
-          setLang={setLang}
-          theme={theme}
-          toggleTheme={toggleTheme}
-          content={content}
-          onNavigate={handleNavigate}
-        />
+        <ConstellationBackground theme={theme} />
 
-        <main>
-          <Hero content={content} lang={lang} onNavigate={handleNavigate} />
-          <About content={content} />
-          <Projects
-            content={content}
+        <div className="relative z-10">
+          <Navbar
             lang={lang}
-            onSelectProject={setSelectedProject}
+            setLang={setLang}
+            theme={theme}
+            toggleTheme={toggleTheme}
+            content={content}
+            onNavigate={handleNavigate}
           />
-          <Contact content={content} />
-        </main>
 
-        <Footer content={content} lang={lang} onNavigate={handleNavigate} />
+          <main>
+            <Hero content={content} lang={lang} onNavigate={handleNavigate} />
+            <About content={content} />
+            <Projects
+              content={content}
+              lang={lang}
+              onSelectProject={setSelectedProject}
+            />
+            <Contact content={content} />
+          </main>
+
+          <Footer content={content} lang={lang} onNavigate={handleNavigate} />
+        </div>
 
         <ProjectModal
           project={selectedProject}

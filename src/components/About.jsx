@@ -3,6 +3,8 @@ import {
   Palette,
   Code2,
   Sparkles,
+  Smartphone,
+  ShoppingBag,
   Gauge,
   MapPin,
   Layers,
@@ -15,7 +17,14 @@ import {
   staggerItem,
 } from '../utils/motion';
 
-const capabilityIcons = [Palette, Code2, Sparkles, Gauge];
+const capabilityIcons = [
+  Palette,
+  Code2,
+  Sparkles,
+  Smartphone,
+  ShoppingBag,
+  Gauge,
+];
 
 export const About = ({ content }) => {
   return (
@@ -58,7 +67,7 @@ export const About = ({ content }) => {
           viewport={VIEWPORT_CONFIG}
           className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-5 sm:gap-6"
         >
-          {/* Philosophy / Main Bio Card */}
+          {/* Philosophy / Main Bio Card (kept untouched) */}
           <motion.div
             variants={staggerItem}
             className="surface-card rounded-3xl p-7 sm:p-9 md:col-span-6 lg:col-span-7 flex flex-col justify-between relative overflow-hidden group"
@@ -93,7 +102,7 @@ export const About = ({ content }) => {
             </div>
           </motion.div>
 
-          {/* Editorial Visual Card */}
+          {/* Editorial Visual Card (kept untouched) */}
           <motion.div
             variants={staggerItem}
             className="surface-card rounded-3xl overflow-hidden md:col-span-6 lg:col-span-5 relative group min-h-[340px]"
@@ -116,35 +125,36 @@ export const About = ({ content }) => {
             </div>
           </motion.div>
 
-          {/* Core Capabilities Card */}
+          {/* Services Card (#services) — 6 professional services */}
           <motion.div
+            id="services"
             variants={staggerItem}
-            className="surface-card rounded-3xl p-7 sm:p-8 md:col-span-6 lg:col-span-8"
+            className="scroll-mt-28 surface-card rounded-3xl p-7 sm:p-8 md:col-span-6 lg:col-span-12"
           >
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-bold text-[var(--text-primary)]">
+            <div className="flex items-center justify-between mb-6 relative z-10">
+              <h3 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
                 {content.about.capabilitiesTitle}
               </h3>
-              <span className="text-xs font-semibold text-[var(--gold-accent)] bg-gold-base/10 px-3 py-1 rounded-full border border-gold-base/20">
-                04
+              <span className="text-xs font-semibold text-[var(--gold-accent)] bg-gold-base/10 px-3 py-1 rounded-full border border-gold-base/25 tabular-nums">
+                0{content.about.capabilities.length}
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
               {content.about.capabilities.map((cap, idx) => {
                 const Icon = capabilityIcons[idx] || Sparkles;
                 return (
                   <div
                     key={idx}
-                    className="p-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-base)]/55 hover:border-gold-base/40 hover:-translate-y-0.5 transition-all duration-300 group/item"
+                    className="surface-card rounded-2xl p-5 sm:p-6 bg-[var(--bg-base)]/60 group/item"
                   >
-                    <div className="h-10 w-10 rounded-xl bg-gold-base/10 border border-gold-base/25 flex items-center justify-center text-[var(--gold-accent)] mb-4 group-hover/item:bg-gold-base group-hover/item:text-charcoal-base transition-colors duration-300">
-                      <Icon size={18} />
+                    <div className="relative z-10 h-11 w-11 rounded-xl bg-gold-base/10 border border-gold-base/25 flex items-center justify-center text-[var(--gold-accent)] mb-4 group-hover/item:bg-gold-base group-hover/item:text-charcoal-base group-hover/item:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all duration-300">
+                      <Icon size={19} />
                     </div>
-                    <h4 className="text-base font-bold text-[var(--text-primary)] mb-1.5">
+                    <h4 className="relative z-10 text-base font-bold text-[var(--text-primary)] mb-1.5 group-hover/item:text-[var(--gold-accent)] transition-colors duration-300">
                       {cap.title}
                     </h4>
-                    <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                    <p className="relative z-10 text-sm text-[var(--text-secondary)] leading-relaxed">
                       {cap.desc}
                     </p>
                   </div>
@@ -153,55 +163,66 @@ export const About = ({ content }) => {
             </div>
           </motion.div>
 
-          {/* Stack + Location Column */}
+          {/* Skills / Technologies Card (#skills) */}
           <motion.div
+            id="skills"
             variants={staggerItem}
-            className="md:col-span-6 lg:col-span-4 flex flex-col gap-5 sm:gap-6"
+            className="scroll-mt-28 surface-card rounded-3xl p-7 sm:p-8 md:col-span-6 lg:col-span-8 flex flex-col justify-between"
           >
-            {/* Stack Card */}
-            <div className="surface-card rounded-3xl p-7 flex-1 flex flex-col justify-between">
-              <div className="flex items-center gap-3 mb-5">
-                <span className="h-10 w-10 rounded-xl bg-gold-base/10 border border-gold-base/25 flex items-center justify-center text-[var(--gold-accent)]">
-                  <Layers size={18} />
+            <div className="relative z-10 flex items-center justify-between gap-3 mb-6">
+              <div className="flex items-center gap-3">
+                <span className="h-11 w-11 rounded-xl bg-gold-base/12 border border-gold-base/30 flex items-center justify-center text-[var(--gold-accent)]">
+                  <Layers size={19} />
                 </span>
-                <h3 className="text-lg font-bold text-[var(--text-primary)]">
+                <h3 className="text-xl font-bold text-[var(--text-primary)]">
                   {content.about.stackTitle}
                 </h3>
               </div>
-
-              <div className="flex flex-wrap gap-2">
-                {content.about.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-[var(--border-subtle)] bg-[var(--bg-base)]/70 text-[var(--text-secondary)] hover:border-gold-base/50 hover:text-[var(--gold-accent)] transition-colors duration-250"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
+              <span className="text-xs font-semibold text-[var(--gold-accent)] bg-gold-base/10 px-3 py-1 rounded-full border border-gold-base/25 tabular-nums">
+                0{content.about.stack.length}
+              </span>
             </div>
 
-            {/* Location Card */}
-            <div className="surface-card rounded-3xl p-7 relative overflow-hidden">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-10 -end-10 w-36 h-36 rounded-full bg-gold-base/15 blur-2xl"
-              />
-              <div className="relative z-10 flex items-start gap-4">
-                <span className="h-11 w-11 shrink-0 rounded-xl bg-gold-base text-charcoal-base flex items-center justify-center shadow-lg shadow-gold-base/25">
-                  <MapPin size={20} />
-                </span>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-accent)] mb-1">
-                    {content.about.locationCard.label}
-                  </p>
-                  <p className="text-xl font-bold text-[var(--text-primary)] mb-1.5">
-                    {content.about.locationCard.value}
-                  </p>
-                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                    {content.about.locationCard.note}
-                  </p>
-                </div>
+            <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {content.about.stack.map((tech, idx) => (
+                <motion.div
+                  key={tech}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={VIEWPORT_CONFIG}
+                  transition={{ delay: idx * 0.04, duration: 0.45 }}
+                  className="skill-chip rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-base)]/75 px-4 py-3.5 text-center font-semibold text-sm text-[var(--text-primary)] hover:text-[var(--gold-accent)] hover:bg-gold-base/[0.07] cursor-default flex items-center justify-center gap-2"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-gold-base/70 shrink-0" />
+                  <span dir="ltr">{tech}</span>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Location Card (Homs, Syria) */}
+          <motion.div
+            variants={staggerItem}
+            className="surface-card rounded-3xl p-7 sm:p-8 md:col-span-6 lg:col-span-4 relative overflow-hidden flex flex-col justify-center"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-10 -end-10 w-40 h-40 rounded-full bg-gold-base/15 blur-2xl"
+            />
+            <div className="relative z-10 flex items-start gap-4">
+              <span className="h-12 w-12 shrink-0 rounded-2xl bg-gold-base text-charcoal-base flex items-center justify-center shadow-lg shadow-gold-base/25">
+                <MapPin size={22} />
+              </span>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--gold-accent)] mb-1">
+                  {content.about.locationCard.label}
+                </p>
+                <p className="text-2xl font-bold text-[var(--text-primary)] mb-2">
+                  {content.about.locationCard.value}
+                </p>
+                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                  {content.about.locationCard.note}
+                </p>
               </div>
             </div>
           </motion.div>

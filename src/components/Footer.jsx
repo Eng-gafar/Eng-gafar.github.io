@@ -63,8 +63,9 @@ export const Footer = ({ content, lang, onNavigate }) => {
 
   const links = [
     { href: '#about', label: content.nav.about },
+    { href: '#services', label: content.nav.services },
+    { href: '#skills', label: content.nav.skills },
     { href: '#projects', label: content.nav.projects },
-    { href: '#workflow', label: content.nav.workflow },
     { href: '#contact', label: content.nav.contact },
   ];
 

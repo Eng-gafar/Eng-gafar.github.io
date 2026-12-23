@@ -8,7 +8,7 @@ import {
   fadeUpVariant,
   staggerContainer,
   staggerItem,
-} from '../utils/motion';
+} from '../lib/motion';
 
 export const Contact = ({ content }) => {
   const [selectedType, setSelectedType] = useState(0);

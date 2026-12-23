@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { Globe, Sun, Moon, Menu, X } from 'lucide-react';
 import { cn } from '../utils/cn';
-import { EASE_LUXURY } from '../utils/motion';
+import { EASE_LUXURY } from '../lib/motion';
 
 export const Navbar = ({ lang, setLang, theme, toggleTheme, content, onNavigate }) => {
   const [scrolled, setScrolled] = useState(false);

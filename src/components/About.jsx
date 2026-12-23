@@ -13,10 +13,11 @@ import {
 import { SKILL_META } from './SkillIcons';
 import {
   VIEWPORT_CONFIG,
+  CARD_HOVER,
   fadeUpVariant,
   staggerContainer,
   staggerItem,
-} from '../utils/motion';
+} from '../lib/motion';
 
 const capabilityIcons = [
   Palette,
@@ -78,7 +79,9 @@ export const About = ({ content, lang }) => {
             {/* Philosophy / Main Bio Card */}
             <motion.div
               variants={staggerItem}
-              className="surface-card rounded-3xl p-7 sm:p-9 md:col-span-6 lg:col-span-7 flex flex-col justify-between relative overflow-hidden group"
+              whileHover={CARD_HOVER}
+              onMouseMove={handleCardSpotlight}
+              className="surface-card rounded-3xl p-7 sm:p-9 md:col-span-6 lg:col-span-7 flex flex-col justify-between relative group"
             >
               <div
                 aria-hidden="true"
@@ -113,6 +116,7 @@ export const About = ({ content, lang }) => {
             {/* Editorial Visual Card */}
             <motion.div
               variants={staggerItem}
+              whileHover={CARD_HOVER}
               className="surface-card rounded-3xl overflow-hidden md:col-span-6 lg:col-span-5 relative group min-h-[340px]"
             >
               <img
@@ -171,6 +175,7 @@ export const About = ({ content, lang }) => {
                 <motion.article
                   key={idx}
                   variants={staggerItem}
+                  whileHover={CARD_HOVER}
                   onMouseMove={handleCardSpotlight}
                   className="surface-card rounded-3xl p-7 sm:p-8 flex items-start gap-5 group/item"
                 >
@@ -223,7 +228,7 @@ export const About = ({ content, lang }) => {
               initial="hidden"
               whileInView="visible"
               viewport={VIEWPORT_CONFIG}
-              className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
             >
               {content.about.stack.map((tech) => {
                 const meta = SKILL_META[tech];
@@ -232,15 +237,18 @@ export const About = ({ content, lang }) => {
                   <motion.div
                     key={tech}
                     variants={staggerItem}
+                    whileHover={CARD_HOVER}
                     onMouseMove={handleCardSpotlight}
                     style={{ '--skill-rgb': meta?.rgb || '212, 175, 55' }}
                     className="skill-card rounded-3xl p-5 sm:p-6 flex items-center gap-4 group cursor-default"
                   >
                     <div
-                      className="relative z-10 h-13 w-13 shrink-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-base)]/80 flex items-center justify-center transition-transform duration-300 group-hover:scale-105"
-                      style={{ color: meta?.color || 'var(--gold-accent)' }}
+                      className="relative z-10 h-16 w-16 shrink-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-base)]/85 flex items-center justify-center transition-transform duration-300 group-hover:scale-105"
+                      style={{
+                        boxShadow: `inset 0 0 24px -10px rgba(${meta?.rgb || '212, 175, 55'}, 0.32)`,
+                      }}
                     >
-                      {TechIcon && <TechIcon className="w-7 h-7" />}
+                      {TechIcon && <TechIcon className="w-10 h-10" />}
                     </div>
 
                     <div className="relative z-10 min-w-0">
@@ -251,7 +259,7 @@ export const About = ({ content, lang }) => {
                         {tech}
                       </h4>
                       {meta?.category && (
-                        <span className="inline-block mt-1 text-[11px] font-medium text-[var(--text-muted)] tracking-wide">
+                        <span className="inline-block mt-1.5 text-xs font-medium text-[var(--text-muted)] tracking-wide">
                           {meta.category[lang]}
                         </span>
                       )}
@@ -268,7 +276,9 @@ export const About = ({ content, lang }) => {
             initial="hidden"
             whileInView="visible"
             viewport={VIEWPORT_CONFIG}
-            className="surface-card rounded-3xl p-7 sm:p-9 relative overflow-hidden"
+            whileHover={CARD_HOVER}
+            onMouseMove={handleCardSpotlight}
+            className="surface-card rounded-3xl p-7 sm:p-9 relative"
           >
             <div
               aria-hidden="true"

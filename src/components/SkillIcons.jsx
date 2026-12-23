@@ -1,194 +1,174 @@
 export const SKILL_META = {
   'C++': {
     rgb: '92, 152, 224',
-    color: '#5c98e0',
+    color: '#659AD2',
     category: { ar: 'لغة أساسية', en: 'Core Language' },
     Icon: (props) => (
-      <svg viewBox="0 0 24 24" fill="none" {...props}>
+      <svg viewBox="0 0 64 64" fill="none" {...props}>
         <path
-          d="M12 2.2 20.5 7.1v9.8L12 21.8 3.5 16.9V7.1L12 2.2z"
-          stroke="currentColor"
-          strokeWidth="1.7"
-          strokeLinejoin="round"
+          d="M32 4 56 17.8v28.4L32 60 8 46.2V17.8L32 4Z"
+          fill="#00599C"
         />
         <path
-          d="M11.6 15.2a3.3 3.3 0 1 1 0-6.4M13.5 12h2.4M14.7 10.8v2.4M17.2 12h2.2M18.3 10.9v2.2"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
+          d="M32 4 56 17.8v28.4L32 60V4Z"
+          fill="#004482"
+        />
+        <path
+          d="M56 17.8 32 32 8 17.8v28.4L32 60l24-13.8V17.8Z"
+          fill="#659AD2"
+          fillOpacity="0.28"
+        />
+        <path
+          d="M31.6 41.2a10.2 10.2 0 1 1 0-18.4l-3.4 4a5.2 5.2 0 1 0 0 10.4l3.4 4Z"
+          fill="#FFFFFF"
+        />
+        <path
+          d="M37 30.2h3.2V27h2.6v3.2H46v2.6h-3.2V36h-2.6v-3.2H37v-2.6ZM48.5 30.2h3.2V27h2.6v3.2h3.2v2.6h-3.2V36h-2.6v-3.2h-3.2v-2.6Z"
+          fill="#FFFFFF"
         />
       </svg>
     ),
   },
   HTML: {
     rgb: '227, 79, 38',
-    color: '#e34f26',
+    color: '#E34F26',
     category: { ar: 'تطوير واجهات', en: 'Frontend' },
     Icon: (props) => (
-      <svg viewBox="0 0 24 24" fill="none" {...props}>
+      <svg viewBox="0 0 64 64" fill="none" {...props}>
+        <path d="M10 6h44l-4 44.5L32 56l-18-5.5L10 6Z" fill="#E34F26" />
+        <path d="M32 10v42.1l14.5-4.3L49.8 10H32Z" fill="#EF652A" />
         <path
-          d="M4 3h16l-1.5 15.5L12 21l-6.5-2.5L4 3z"
-          stroke="currentColor"
-          strokeWidth="1.7"
-          strokeLinejoin="round"
+          d="M32 26.2h-8.5l-.6-6.2H32v-6H16.4l1.6 18.2H32v-6Zm0 15.8-.1.1-6.7-1.8-.4-4.7h-6l.8 9.4 12.3 3.4h.1V42Z"
+          fill="#EBEBEB"
         />
         <path
-          d="M16 7.5H8.4l.4 4h6.8l-.5 4.2L12 16.8l-3.1-1.1-.2-1.9"
-          stroke="currentColor"
-          strokeWidth="1.7"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          d="M32 26.2v6h7.8l-.7 8.1-7.1 1.9v6.2l12.3-3.4 1.6-18.8H32Zm0-12.2v6h15.1l.5-6H32Z"
+          fill="#FFFFFF"
         />
       </svg>
     ),
   },
   CSS: {
-    rgb: '56, 152, 236',
-    color: '#3898ec',
+    rgb: '38, 152, 236',
+    color: '#33A9DC',
     category: { ar: 'تطوير واجهات', en: 'Frontend' },
     Icon: (props) => (
-      <svg viewBox="0 0 24 24" fill="none" {...props}>
+      <svg viewBox="0 0 64 64" fill="none" {...props}>
+        <path d="M10 6h44l-4 44.5L32 56l-18-5.5L10 6Z" fill="#1572B6" />
+        <path d="M32 10v42.1l14.5-4.3L49.8 10H32Z" fill="#33A9DC" />
         <path
-          d="M4 3h16l-1.5 15.5L12 21l-6.5-2.5L4 3z"
-          stroke="currentColor"
-          strokeWidth="1.7"
-          strokeLinejoin="round"
+          d="M32 26.2H17.5l.5 6H32v-6Zm0-12.2H16.4l.6 6H32v-6Zm0 28-.1.1-6.7-1.8-.4-4.7h-6l.8 9.4 12.3 3.4h.1V42Z"
+          fill="#EBEBEB"
         />
         <path
-          d="M8.1 7.5h7.9l-.5 4.2H9m6.5 0-.4 4L12 16.8l-3.1-1.1-.2-1.9"
-          stroke="currentColor"
-          strokeWidth="1.7"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          d="M40.5 26.2H32v6h7.9l-.7 8.1-7.2 1.9v6.2l12.3-3.4 1.9-21.2L47.1 14H32v6h15.1l-.5 6.2h-6.1Z"
+          fill="#FFFFFF"
         />
       </svg>
     ),
   },
   JavaScript: {
-    rgb: '240, 219, 79',
-    color: '#f0db4f',
+    rgb: '247, 223, 30',
+    color: '#F7DF1E',
     category: { ar: 'لغة أساسية', en: 'Core Language' },
     Icon: (props) => (
-      <svg viewBox="0 0 24 24" fill="none" {...props}>
-        <rect
-          x="3"
-          y="3"
-          width="18"
-          height="18"
-          rx="3"
-          stroke="currentColor"
-          strokeWidth="1.7"
-        />
+      <svg viewBox="0 0 64 64" fill="none" {...props}>
+        <rect x="6" y="6" width="52" height="52" rx="10" fill="#F7DF1E" />
         <path
-          d="M10.8 10.5v5.1c0 1.4-.9 2-2.2 2-.8 0-1.4-.3-1.8-.8M17.3 11.4c-.3-.7-1-1.1-1.9-1.1-1.1 0-1.9.6-1.9 1.5 0 2.1 4 1.3 4 3.8 0 1.2-1 2-2.3 2-1.1 0-1.9-.5-2.3-1.3"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
+          d="M34.2 44.5c1.1 2 2.4 3.4 4.8 3.4 2.1 0 3.4-1 3.4-2.5 0-1.7-1.3-2.3-3.7-3.4l-1.3-.6c-3.7-1.6-6.2-3.5-6.2-7.7 0-3.9 2.9-6.8 7.5-6.8 3.3 0 5.6 1.1 7.3 4.1l-4 2.6c-.9-1.6-1.8-2.2-3.3-2.2-1.5 0-2.5 1-2.5 2.2 0 1.6 1 2.2 3.2 3.2l1.3.6c4.4 1.9 6.9 3.8 6.9 8.1 0 4.6-3.6 7.2-8.5 7.2-4.8 0-7.9-2.3-9.4-5.3l4.5-2.9Zm-17.8.4c.8 1.5 1.6 2.8 3.4 2.8 1.7 0 2.8-.7 2.8-3.3V27.4h5.3v17.1c0 5.2-3 7.6-7.5 7.6-4 0-6.4-2.1-7.6-4.6l3.6-2.6Z"
+          fill="#16181D"
         />
       </svg>
     ),
   },
   TypeScript: {
     rgb: '49, 120, 198',
-    color: '#3178c6',
+    color: '#3178C6',
     category: { ar: 'لغة أساسية', en: 'Core Language' },
     Icon: (props) => (
-      <svg viewBox="0 0 24 24" fill="none" {...props}>
-        <rect
-          x="3"
-          y="3"
-          width="18"
-          height="18"
-          rx="3"
-          stroke="currentColor"
-          strokeWidth="1.7"
-        />
+      <svg viewBox="0 0 64 64" fill="none" {...props}>
+        <rect x="6" y="6" width="52" height="52" rx="10" fill="#3178C6" />
         <path
-          d="M6.8 10.6h4.6M9.1 10.6v6.8M17.4 11.5c-.3-.7-1-1.1-1.8-1.1-1.1 0-1.8.6-1.8 1.5 0 2 3.8 1.3 3.8 3.7 0 1.1-.9 1.9-2.2 1.9-1 0-1.8-.5-2.2-1.2"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
+          d="M15.5 32.1h7.3v20h5.2v-20h7.3v-4.4H15.5v4.4Zm23.1 14.3c1 1.7 2.5 2.8 4.9 2.8 2 0 3.3-.9 3.3-2.2 0-1.5-1.1-2.1-3.4-3.1l-1.3-.6c-3.7-1.6-6-3.4-6-7.4 0-3.7 2.8-6.5 7.2-6.5 3.1 0 5.4 1.1 7 3.9l-3.8 2.4c-.8-1.5-1.7-2-3.2-2-1.4 0-2.3.9-2.3 2 0 1.4.9 2 3 2.9l1.3.6c4.3 1.8 6.7 3.6 6.7 7.8 0 4.4-3.5 6.9-8.2 6.9-4.6 0-7.6-2.1-9-5l3.8-2.5Z"
+          fill="#FFFFFF"
         />
       </svg>
     ),
   },
   React: {
     rgb: '97, 218, 251',
-    color: '#61dafb',
+    color: '#61DAFB',
     category: { ar: 'تطوير واجهات', en: 'Frontend' },
     Icon: (props) => (
-      <svg viewBox="0 0 24 24" fill="none" {...props}>
-        <circle cx="12" cy="12" r="1.9" fill="currentColor" />
+      <svg viewBox="0 0 64 64" fill="none" {...props}>
+        <circle cx="32" cy="32" r="5" fill="#61DAFB" />
         <ellipse
-          cx="12"
-          cy="12"
-          rx="9.5"
-          ry="3.9"
-          stroke="currentColor"
-          strokeWidth="1.5"
+          cx="32"
+          cy="32"
+          rx="25"
+          ry="10.2"
+          stroke="#61DAFB"
+          strokeWidth="3.2"
         />
         <ellipse
-          cx="12"
-          cy="12"
-          rx="9.5"
-          ry="3.9"
-          transform="rotate(60 12 12)"
-          stroke="currentColor"
-          strokeWidth="1.5"
+          cx="32"
+          cy="32"
+          rx="25"
+          ry="10.2"
+          transform="rotate(60 32 32)"
+          stroke="#61DAFB"
+          strokeWidth="3.2"
         />
         <ellipse
-          cx="12"
-          cy="12"
-          rx="9.5"
-          ry="3.9"
-          transform="rotate(120 12 12)"
-          stroke="currentColor"
-          strokeWidth="1.5"
+          cx="32"
+          cy="32"
+          rx="25"
+          ry="10.2"
+          transform="rotate(120 32 32)"
+          stroke="#61DAFB"
+          strokeWidth="3.2"
         />
       </svg>
     ),
   },
   'Node.js': {
     rgb: '104, 160, 99',
-    color: '#68a063',
+    color: '#68A063',
     category: { ar: 'تطوير خلفي', en: 'Backend' },
     Icon: (props) => (
-      <svg viewBox="0 0 24 24" fill="none" {...props}>
+      <svg viewBox="0 0 64 64" fill="none" {...props}>
         <path
-          d="M12 2.4 20.2 7.1v9.8L12 21.6 3.8 16.9V7.1L12 2.4z"
-          stroke="currentColor"
-          strokeWidth="1.7"
-          strokeLinejoin="round"
+          d="M32 4 56 17.8v28.4L32 60 8 46.2V17.8L32 4Z"
+          fill="#5FA04E"
         />
         <path
-          d="M12 7.8v6.1a2.1 2.1 0 0 1-4.1.6M12 12c0 2.1 1.6 3.4 3.4 3.4 1.1 0 1.8-.5 2-1.1"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
+          d="M32 10 51 21v22L32 54 13 43V21L32 10Z"
+          fill="#3E7433"
+          fillOpacity="0.45"
+        />
+        <path
+          d="M32 20v16.4c0 4.3-2.5 6.3-6.4 6.3-2.7 0-4.8-1-6-3.1l3.3-2c.6 1.1 1.3 1.7 2.5 1.7 1.3 0 2.1-.6 2.1-2.5V20H32Zm12.2 15.8c0 3.7-2.9 6.1-7.2 6.1-3.3 0-5.8-1.4-7-3.9l3.3-1.9c.7 1.3 1.7 2 3.5 2 1.6 0 2.5-.7 2.5-1.8 0-1.2-.9-1.7-2.9-2.5l-1.1-.5c-3.1-1.3-5.1-2.9-5.1-6.2 0-3.2 2.4-5.6 6.2-5.6 2.7 0 4.7 1 6 3.3l-3.2 2c-.6-1.1-1.4-1.6-2.7-1.6-1.2 0-2 .7-2 1.7 0 1.1.7 1.6 2.6 2.4l1.1.5c3.7 1.5 5.9 3.1 6 6.6Z"
+          fill="#FFFFFF"
         />
       </svg>
     ),
   },
   Python: {
     rgb: '75, 139, 190',
-    color: '#4b8bbe',
+    color: '#4B8BBE',
     category: { ar: 'تطوير خلفي', en: 'Backend' },
     Icon: (props) => (
-      <svg viewBox="0 0 24 24" fill="none" {...props}>
+      <svg viewBox="0 0 64 64" fill="none" {...props}>
         <path
-          d="M11.9 3C8.5 3 8.8 4.5 8.8 4.5v2h3.4v.8H7.2S4.5 7 4.5 10.6c0 3.6 2.3 3.4 2.3 3.4h1.4v-1.7s-.1-2.3 2.3-2.3h3.5s2.1 0 2.1-2V5.1S16.5 3 11.9 3z"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinejoin="round"
+          d="M31.6 8c-9.8 0-9.2 4.2-9.2 4.2v5.4h9.4v1.8H18.7S11 18.6 11 28.9c0 10.3 6.7 9.9 6.7 9.9h4v-4.8s-.2-6.7 6.6-6.7h9.8s5.9.1 5.9-5.7V13.8S44.9 8 31.6 8Z"
+          fill="#3776AB"
         />
+        <circle cx="26.8" cy="14" r="2" fill="#FFFFFF" />
         <path
-          d="M12.1 21c3.4 0 3.1-1.5 3.1-1.5v-2h-3.4v-.8h5s2.7.3 2.7-3.3c0-3.6-2.3-3.4-2.3-3.4h-1.4v1.7s.1 2.3-2.3 2.3H10s-2.1 0-2.1 2v2.9S7.5 21 12.1 21z"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinejoin="round"
+          d="M32.4 56c9.8 0 9.2-4.2 9.2-4.2v-5.4h-9.4v-1.8h13.1S53 45.4 53 35.1c0-10.3-6.7-9.9-6.7-9.9h-4V30s.2 6.7-6.6 6.7h-9.8s-5.9-.1-5.9 5.7v7.8S19.1 56 32.4 56Z"
+          fill="#FFD43B"
         />
-        <circle cx="10.2" cy="5.5" r="0.7" fill="currentColor" />
-        <circle cx="13.8" cy="18.5" r="0.7" fill="currentColor" />
+        <circle cx="37.2" cy="50" r="2" fill="#16181D" />
       </svg>
     ),
   },

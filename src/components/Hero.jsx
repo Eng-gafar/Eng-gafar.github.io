@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, ArrowUpLeft, Sparkles, User } from 'lucide-react';
-import { EASE_LUXURY } from '../utils/motion';
+import { EASE_LUXURY } from '../lib/motion';
 
 export const Hero = ({ content, lang, onNavigate }) => {
   const sectionRef = useRef(null);

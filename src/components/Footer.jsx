@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
-import { VIEWPORT_CONFIG, fadeUpVariant } from '../utils/motion';
+import { VIEWPORT_CONFIG, fadeUpVariant } from '../lib/motion';
 
 const SocialIcons = {
   facebook: (props) => (

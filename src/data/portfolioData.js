@@ -1,0 +1,538 @@
+export const portfolioData = {
+  ar: {
+    meta: {
+      roleShort: 'مهندس واجهات ومصمم تجارب',
+      location: 'بغداد، العراق · متاح عالمياً',
+      availability: 'متاح لمشاريع مختارة 2026',
+    },
+    nav: {
+      about: 'من أنا',
+      projects: 'الأعمال',
+      workflow: 'المنهجية',
+      contact: 'تواصل',
+      cta: 'ابدأ مشروعك',
+    },
+    hero: {
+      badge: 'متاح لمشاريع عالمية مختارة',
+      greeting: 'مرحباً، أنا',
+      name: 'جعفر غدير ادريس',
+      title: 'مطور واجهات ومصمم تجارب مستخدم',
+      subtitle:
+        'أصمّم وأبني منتجات رقمية فائقة الدقة تجمع بين الفخامة البصرية، سرعة الأداء، وهندسة واجهات متينة تليق بالعلامات الطموحة.',
+      primaryCta: 'استكشف الأعمال',
+      secondaryCta: 'لنتحدث عن مشروعك',
+      scrollHint: 'مرّر للاستكشاف',
+      stats: [
+        { value: '+5', label: 'سنوات خبرة' },
+        { value: '+35', label: 'مشروع منجز' },
+        { value: '100%', label: 'دقة في التنفيذ' },
+      ],
+    },
+    about: {
+      eyebrow: 'النبذة والخبرات',
+      title: 'أحوّل الرؤى الطموحة إلى واجهات لا تُنسى',
+      lead: 'أنا جعفر غدير ادريس، مهندس واجهات أمامية ومصمم تجارب مستخدم أعمل مع الشركات والروّاد لبناء منصات رقمية تتسم بالوضوح، الأناقة، والأداء الفائق.',
+      bioCard: {
+        title: 'فلسفة التصميم والهندسة',
+        body: 'لا أكتفي بجمال الواجهة، بل أبني أنظمة تصميم قابلة للتوسع، حركات ناعمة مدروسة، وتجارب متجاوبة تمنح علامتك حضوراً عالمياً واثقاً على كل شاشة.',
+      },
+      highlights: [
+        { value: '+35', label: 'منتجاً وموقعاً إطلاقاً ناجحاً' },
+        { value: '99', label: 'متوسط أداء Lighthouse' },
+        { value: '24/7', label: 'تواصل مرن وواضح' },
+      ],
+      capabilitiesTitle: 'المجالات الأساسية',
+      capabilities: [
+        {
+          title: 'تصميم الواجهات والتجربة (UI/UX)',
+          desc: 'أنظمة تصميم متكاملة، نماذج تفاعلية، وهيكلة تجربة مستخدم عالية التحويل.',
+        },
+        {
+          title: 'هندسة الواجهات الحديثة',
+          desc: 'تطوير سريع ونظيف باستخدام React وTypeScript وTailwind CSS مع دعم RTL كامل.',
+        },
+        {
+          title: 'الحركة والتفاعل الدقيق',
+          desc: 'انتقالات سينمائية سلسة عبر Framer Motion وLenis تضفي إحساساً بالفخامة.',
+        },
+        {
+          title: 'الأداء والتهيئة العالمية',
+          desc: 'تحسين السرعة، إتاحة الوصول، وتجهيز المواقع للنشر المستقر على أعلى المعايير.',
+        },
+      ],
+      stackTitle: 'الأدوات والتقنيات',
+      stack: [
+        'React 19',
+        'Tailwind v4',
+        'Framer Motion',
+        'TypeScript',
+        'Next.js',
+        'Figma',
+        'Lenis',
+        'Vite',
+      ],
+      locationCard: {
+        label: 'المقر والعمل',
+        value: 'بغداد، العراق',
+        note: 'تعاون عن بُعد مع عملاء في الشرق الأوسط وأوروبا والعالم.',
+      },
+      portraitCaption: 'تركيز على التفاصيل الدقيقة وصناعة أثر رقمي مستدام',
+    },
+    projects: {
+      eyebrow: 'أعمال مختارة',
+      title: 'مشاريع مصممة لتترك أثراً',
+      subtitle:
+        'مجموعة مختارة من المنصات الرقمية والتطبيقات التي تجمع بين التصميم المعماري الدقيق والأداء العالي.',
+      viewProject: 'دراسة الحالة',
+      allFilter: 'الكل',
+      categories: {
+        web: 'تطبيقات الويب',
+        uiux: 'تجربة المستخدم',
+        brand: 'تجارة وهوية',
+      },
+      modal: {
+        challenge: 'التحدي',
+        solution: 'الحل والتنفيذ',
+        impact: 'النتائج والأثر',
+        role: 'الدور',
+        year: 'السنة',
+        client: 'العميل',
+        techStack: 'التقنيات المستخدمة',
+        livePreview: 'معاينة حية',
+        sourceCode: 'الكود المصدري',
+        close: 'إغلاق',
+      },
+    },
+    workflow: {
+      eyebrow: 'آلية العمل',
+      title: 'منهجية واضحة من الفكرة إلى الإطلاق',
+      subtitle:
+        'أربع مراحل منظمة تضمن شفافية كاملة، جودة استثنائية، وتسليماً دقيقاً في الوقت المحدد.',
+      steps: [
+        {
+          number: '01',
+          title: 'الاكتشاف والتخطيط',
+          desc: 'تحليل عميق لأهداف المشروع والجمهور المستهدف ورسم خارطة طريق تقنية وبصرية متكاملة.',
+          deliverable: 'وثيقة المتطلبات وهيكلة المعلومات',
+        },
+        {
+          number: '02',
+          title: 'التصميم والتجربة',
+          desc: 'ابتكار نظام تصميم فاخر ونماذج تفاعلية واضحة تركز على سهولة الاستخدام والهوية البصرية.',
+          deliverable: 'نظام تصميم Figma ونموذج تفاعلي',
+        },
+        {
+          number: '03',
+          title: 'الهندسة والحركة',
+          desc: 'تحويل التصاميم إلى كود نظيف وسريع مع حركات تمرير وتفاعلات دقيقة متوافقة مع كل الأجهزة.',
+          deliverable: 'نسخة تطوير تفاعلية متجاوبة',
+        },
+        {
+          number: '04',
+          title: 'الاختبار والإطلاق',
+          desc: 'مراجعة الأداء، التوافق، وتفاصيل الجودة الدقيقة ثم الإطلاق السلس مع دعم ما بعد التسليم.',
+          deliverable: 'إطلاق رسمي وتوثيق كامل',
+        },
+      ],
+    },
+    contact: {
+      eyebrow: 'ابدأ التواصل',
+      title: 'لنبني مشروعك القادم بمستوى عالمي',
+      subtitle:
+        'لديك فكرة طموحة أو منصة تحتاج إلى تطوير شامل؟ شاركني تفاصيل مشروعك وسأعود إليك خلال 24 ساعة.',
+      emailTitle: 'البريد الإلكتروني',
+      phoneTitle: 'الهاتف / واتساب',
+      locationTitle: 'الموقع',
+      locationValue: 'بغداد، العراق · عمل عن بُعد عالمياً',
+      responseNote: 'متوسط وقت الرد: أقل من 24 ساعة',
+      form: {
+        nameLabel: 'الاسم الكامل',
+        namePlaceholder: 'مثال: أحمد العلي',
+        emailLabel: 'البريد الإلكتروني',
+        emailPlaceholder: 'you@company.com',
+        projectLabel: 'نوع المشروع',
+        projectOptions: [
+          'موقع تعريفي فاخر',
+          'تطبيق ويب متكامل',
+          'تصميم واجهات UI/UX',
+          'إعادة تصميم وتطوير',
+        ],
+        messageLabel: 'تفاصيل المشروع',
+        messagePlaceholder: 'أخبرني بإيجاز عن أهدافك، الجدول الزمني، وأي تفاصيل مهمة...',
+        send: 'إرسال الرسالة',
+        sentTitle: 'تم استلام رسالتك بنجاح',
+        sentDesc: 'شكراً لتواصلك! سيتم الرد عليك قريباً عبر البريد الإلكتروني.',
+        sendAnother: 'إرسال رسالة أخرى',
+      },
+    },
+    footer: {
+      tagline: 'هندسة واجهات أمامية وتصميم تجارب رقمية بمعايير عالمية.',
+      quickLinks: 'روابط سريعة',
+      socialsTitle: 'تواصل عبر المنصات',
+      rights: 'جميع الحقوق محفوظة © 2026 جعفر غدير ادريس',
+      backToTop: 'العودة للأعلى',
+    },
+  },
+  en: {
+    meta: {
+      roleShort: 'Frontend Engineer & UI/UX',
+      location: 'Baghdad, Iraq · Worldwide',
+      availability: 'Open for select projects 2026',
+    },
+    nav: {
+      about: 'About',
+      projects: 'Work',
+      workflow: 'Process',
+      contact: 'Contact',
+      cta: 'Start a Project',
+    },
+    hero: {
+      badge: 'Available for select global commissions',
+      greeting: "Hello, I'm",
+      name: 'Jaafar Ghadeer Idris',
+      title: 'Frontend Engineer & UI/UX Designer',
+      subtitle:
+        'I design and engineer precision digital products that unite architectural luxury, blazing performance, and resilient interfaces for ambitious brands.',
+      primaryCta: 'Explore Selected Work',
+      secondaryCta: "Let's Talk",
+      scrollHint: 'Scroll to explore',
+      stats: [
+        { value: '5+', label: 'Years Experience' },
+        { value: '35+', label: 'Shipped Projects' },
+        { value: '100%', label: 'Craft Precision' },
+      ],
+    },
+    about: {
+      eyebrow: 'About & Capabilities',
+      title: 'Turning ambitious visions into unforgettable interfaces',
+      lead: "I'm Jaafar Ghadeer Idris, a frontend engineer and UI/UX designer partnering with founders and teams to build digital platforms defined by clarity, elegance, and speed.",
+      bioCard: {
+        title: 'Design & Engineering Philosophy',
+        body: 'Beyond aesthetics, I architect scalable design systems, intentional motion choreography, and responsive experiences that give your brand effortless authority on every screen.',
+      },
+      highlights: [
+        { value: '35+', label: 'Products & websites launched' },
+        { value: '99', label: 'Average Lighthouse score' },
+        { value: '24/7', label: 'Clear, async-friendly comms' },
+      ],
+      capabilitiesTitle: 'Core Capabilities',
+      capabilities: [
+        {
+          title: 'UI/UX & Product Design',
+          desc: 'Scalable design systems, interactive prototypes, and high-converting user journeys.',
+        },
+        {
+          title: 'Modern Frontend Engineering',
+          desc: 'Clean, fast builds with React, TypeScript, and Tailwind CSS — including native RTL.',
+        },
+        {
+          title: 'Motion & Micro-interactions',
+          desc: 'Smooth, weighted transitions powered by Framer Motion and Lenis for tactile polish.',
+        },
+        {
+          title: 'Performance & Global Readiness',
+          desc: 'Speed optimization, accessibility, and rock-solid CI/CD deployment workflows.',
+        },
+      ],
+      stackTitle: 'Tools & Stack',
+      stack: [
+        'React 19',
+        'Tailwind v4',
+        'Framer Motion',
+        'TypeScript',
+        'Next.js',
+        'Figma',
+        'Lenis',
+        'Vite',
+      ],
+      locationCard: {
+        label: 'Base & Reach',
+        value: 'Baghdad, Iraq',
+        note: 'Collaborating remotely with clients across MENA, Europe, and worldwide.',
+      },
+      portraitCaption: 'Obsessed with fine detail and lasting digital impact',
+    },
+    projects: {
+      eyebrow: 'Selected Work',
+      title: 'Projects crafted to leave a mark',
+      subtitle:
+        'A curated collection of digital platforms and interfaces blending disciplined architecture with refined motion.',
+      viewProject: 'Case Study',
+      allFilter: 'All',
+      categories: {
+        web: 'Web Apps',
+        uiux: 'UI/UX Design',
+        brand: 'Commerce & Brand',
+      },
+      modal: {
+        challenge: 'The Challenge',
+        solution: 'Approach & Solution',
+        impact: 'Measured Impact',
+        role: 'Role',
+        year: 'Year',
+        client: 'Client',
+        techStack: 'Tech Stack',
+        livePreview: 'Live Preview',
+        sourceCode: 'Source Code',
+        close: 'Close',
+      },
+    },
+    workflow: {
+      eyebrow: 'Methodology',
+      title: 'A clear path from vision to launch',
+      subtitle:
+        'Four structured phases engineered for full transparency, elevated quality, and dependable delivery.',
+      steps: [
+        {
+          number: '01',
+          title: 'Discovery & Strategy',
+          desc: 'Deep alignment on business goals, audience behavior, and a crystal-clear technical and visual roadmap.',
+          deliverable: 'Product brief & architecture map',
+        },
+        {
+          number: '02',
+          title: 'Design & Prototyping',
+          desc: 'Crafting bespoke visual systems and interactive prototypes focused on clarity, hierarchy, and conversion.',
+          deliverable: 'Figma design system & prototype',
+        },
+        {
+          number: '03',
+          title: 'Engineering & Motion',
+          desc: 'Translating every pixel into fast, maintainable code with fluid scroll choreography across all viewports.',
+          deliverable: 'Responsive interactive staging build',
+        },
+        {
+          number: '04',
+          title: 'QA & Launch',
+          desc: 'Rigorous performance, accessibility, and cross-browser audits followed by seamless deployment and support.',
+          deliverable: 'Production launch & documentation',
+        },
+      ],
+    },
+    contact: {
+      eyebrow: 'Get in Touch',
+      title: "Let's build your next flagship experience",
+      subtitle:
+        'Have an ambitious product or a platform ready for elevation? Share your goals and I will respond within 24 hours.',
+      emailTitle: 'Email',
+      phoneTitle: 'Phone / WhatsApp',
+      locationTitle: 'Location',
+      locationValue: 'Baghdad, Iraq · Remote Worldwide',
+      responseNote: 'Average response time: under 24 hours',
+      form: {
+        nameLabel: 'Full Name',
+        namePlaceholder: 'e.g. Alex Morgan',
+        emailLabel: 'Email Address',
+        emailPlaceholder: 'you@company.com',
+        projectLabel: 'Project Type',
+        projectOptions: [
+          'Flagship Website',
+          'Full Web Application',
+          'UI/UX Product Design',
+          'Redesign & Elevation',
+        ],
+        messageLabel: 'Project Details',
+        messagePlaceholder: 'Briefly share your vision, timeline, and key goals...',
+        send: 'Send Inquiry',
+        sentTitle: 'Inquiry Received',
+        sentDesc: 'Thank you for reaching out. I will get back to you via email shortly.',
+        sendAnother: 'Send another message',
+      },
+    },
+    footer: {
+      tagline: 'Frontend engineering and digital product design built to international standards.',
+      quickLinks: 'Navigation',
+      socialsTitle: 'Connect',
+      rights: 'All rights reserved © 2026 Jaafar Ghadeer Idris',
+      backToTop: 'Back to top',
+    },
+  },
+  // Fill these URLs whenever ready
+  socials: {
+    facebook: '',
+    instagram: '',
+    github: '',
+    whatsapp: '',
+    linkedin: '',
+  },
+  contactInfo: {
+    email: 'contact@jaafaridris.com',
+    phone: '+964 000 000 0000',
+  },
+  projectsList: [
+    {
+      id: 1,
+      category: 'web',
+      year: '2026',
+      client: { ar: 'مجموعة النخبة الرقمية', en: 'Elite Digital Group' },
+      role: { ar: 'هندسة واجهات وتصميم نظام', en: 'Lead Frontend & Design System' },
+      title: { ar: 'منصة النخبة للإدارة', en: 'Elite Ops Platform' },
+      desc: {
+        ar: 'لوحة تحكم تنفيذية متكاملة لإدارة العمليات الرقمية وتحليلات الأداء الفورية.',
+        en: 'Executive operations dashboard for unified digital service orchestration and real-time analytics.',
+      },
+      challenge: {
+        ar: 'كانت البيانات موزعة عبر عدة أنظمة معقدة تعيق سرعة اتخاذ القرار وتسبب بطئاً في الاستخدام اليومي.',
+        en: 'Critical metrics were fragmented across legacy tools, slowing executive decisions and frustrating daily operators.',
+      },
+      solution: {
+        ar: 'بناء واجهة موحدة بمكونات قابلة لإعادة الاستخدام، فلاتر لحظية، وتدفق بيانات مرئي واضح يدعم العربية والإنجليزية.',
+        en: 'Architected a modular bilingual command center with reusable design tokens, instant filtering, and crisp data hierarchy.',
+      },
+      impact: {
+        ar: '+42% سرعة في إنجاز المهام · 99 نتيجة أداء',
+        en: '+42% faster operator workflows · 99 Lighthouse score',
+      },
+      tags: ['React', 'Tailwind v4', 'Framer Motion', 'REST API'],
+      image:
+        'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1600&auto=format&fit=crop',
+      liveUrl: '',
+      repoUrl: '',
+    },
+    {
+      id: 2,
+      category: 'uiux',
+      year: '2026',
+      client: { ar: 'أفق للتواصل المؤسسي', en: 'Horizon Connect' },
+      role: { ar: 'تصميم المنتج وتجربة المستخدم', en: 'Product & UI/UX Designer' },
+      title: { ar: 'تطبيق الأفق للأعمال', en: 'Horizon Workspace App' },
+      desc: {
+        ar: 'تجربة جوال وويب مصممة لتسهيل التواصل الفوري والمشاريع بين الشركات وعملائها.',
+        en: 'Mobile-first workspace streamlining real-time collaboration between agencies and enterprise clients.',
+      },
+      challenge: {
+        ar: 'ارتفاع معدل ترك المستخدمين الجدد بسبب كثرة الخطوات وتشتت الرسائل داخل الواجهة القديمة.',
+        en: 'High onboarding drop-off caused by cluttered navigation and fragmented messaging threads.',
+      },
+      solution: {
+        ar: 'إعادة هيكلة رحلة المستخدم في 3 مسارات بسيطة مع تصميم هادئ وتنقل لمسي سريع.',
+        en: 'Redesigned onboarding into three effortless flows backed by a calm visual grammar and fluid micro-interactions.',
+      },
+      impact: {
+        ar: '+61% معدل إكمال التسجيل · تقييم 4.9/5',
+        en: '+61% onboarding completion · 4.9/5 client rating',
+      },
+      tags: ['Figma', 'Design System', 'Prototyping', 'UX Research'],
+      image:
+        'https://images.unsplash.com/photo-1551650975-87deedd944c3?q=80&w=1600&auto=format&fit=crop',
+      liveUrl: '',
+      repoUrl: '',
+    },
+    {
+      id: 3,
+      category: 'web',
+      year: '2025',
+      client: { ar: 'مختبر الابتكار العربي', en: 'Innovation Lab' },
+      role: { ar: 'تطوير واجهات وحركة تفاعلية', en: 'Frontend & Motion Engineer' },
+      title: { ar: 'بوابة الابتكار التفاعلية', en: 'Innovation Portal' },
+      desc: {
+        ar: 'منصة تفاعلية فائقة السرعة لاستعراض المشاريع الناشئة والملفات الاستثمارية بأسلوب تحريري.',
+        en: 'High-speed editorial showcase connecting pioneering startups with international investors.',
+      },
+      challenge: {
+        ar: 'الحاجة إلى تجربة بصرية مميزة تبرز قيمة كل شركة ناشئة دون التأثير على سرعة التحميل.',
+        en: 'Delivering museum-grade visual storytelling for dozens of startups while keeping load times instantaneous.',
+      },
+      solution: {
+        ar: 'استخدام تمرير Lenis ناعم، تحميل كسول للصور عالية الدقة، وتأثيرات كشف تدريجي محسوبة.',
+        en: 'Combined Lenis smooth scroll, progressive high-res media loading, and GPU-composited scroll reveals.',
+      },
+      impact: {
+        ar: '0.8s زمن تحميل أولي · +3x مدة بقاء الزائر',
+        en: '0.8s initial load · 3x average session duration',
+      },
+      tags: ['React', 'Lenis', 'Framer Motion', 'Vite'],
+      image:
+        'https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1600&auto=format&fit=crop',
+      liveUrl: '',
+      repoUrl: '',
+    },
+    {
+      id: 4,
+      category: 'brand',
+      year: '2025',
+      client: { ar: 'دار أوريس للساعات', en: 'Aureus Atelier' },
+      role: { ar: 'توجيه بصري وتطوير متجر', en: 'Art Direction & Storefront' },
+      title: { ar: 'متجر أوريس الفاخر', en: 'Aureus Luxury Store' },
+      desc: {
+        ar: 'واجهة تجارة إلكترونية فاخرة تعكس حرفية الساعات الكلاسيكية بتباين لوني أنيق.',
+        en: 'Bespoke luxury e-commerce storefront translating horological craftsmanship into dark editorial design.',
+      },
+      challenge: {
+        ar: 'بناء تجربة تسوق رقمية تعادل فخامة الصالة الواقعية وتزيد ثقة العملاء الدوليين.',
+        en: 'Matching the intimacy of a flagship boutique online while elevating international conversion rates.',
+      },
+      solution: {
+        ar: 'تصميم صفحة منتج سينمائية مع عرض تفاصيل مصغّر وتجربة دفع انسيابية من خطوتين.',
+        en: 'Engineered cinematic product storytelling with tactile zoom previews and a frictionless two-step checkout.',
+      },
+      impact: {
+        ar: '+38% معدل التحويل · نمو مبيعات عالمية',
+        en: '+38% checkout conversion · expanded global reach',
+      },
+      tags: ['UI Design', 'E-Commerce', 'Tailwind CSS', 'Motion'],
+      image:
+        'https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1600&auto=format&fit=crop',
+      liveUrl: '',
+      repoUrl: '',
+    },
+    {
+      id: 5,
+      category: 'uiux',
+      year: '2025',
+      client: { ar: 'فنتك مدار', en: 'Madar Fintech' },
+      role: { ar: 'مصمم أنظمة واجهات', en: 'Design Systems Lead' },
+      title: { ar: 'نظام مدار المالي', en: 'Madar Finance System' },
+      desc: {
+        ar: 'لغة تصميم متكاملة وتطبيق إدارة محافظ مالية موجه للشركات الناشئة في المنطقة.',
+        en: 'Comprehensive design language and treasury cockpit tailored for high-growth regional startups.',
+      },
+      challenge: {
+        ar: 'توحيد أكثر من 60 شاشة مالية ضمن مكتبة مكونات متسقة وسهلة الصيانة.',
+        en: 'Unifying 60+ complex financial screens under one accessible, maintainable component architecture.',
+      },
+      solution: {
+        ar: 'إطلاق مكتبة رموز وتباينات لونية للوضعين الداكن والفاتح مع توثيق تفاعلي للفرق الهندسية.',
+        en: 'Delivered dual-theme design tokens and fully documented interactive components for rapid engineering handoff.',
+      },
+      impact: {
+        ar: '-50% وقت تطوير الميزات الجديدة',
+        en: '50% faster feature shipping across teams',
+      },
+      tags: ['Design Tokens', 'Figma', 'Accessibility', 'Dark/Light'],
+      image:
+        'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1600&auto=format&fit=crop',
+      liveUrl: '',
+      repoUrl: '',
+    },
+    {
+      id: 6,
+      category: 'brand',
+      year: '2024',
+      client: { ar: 'استوديو نوبل المعماري', en: 'Noble Architecture' },
+      role: { ar: 'تطوير موقع وهوية رقمية', en: 'Digital Flagship & Dev' },
+      title: { ar: 'منصة نوبل المعمارية', en: 'Noble Studio Showcase' },
+      desc: {
+        ar: 'موقع بورتفوليو معماري راقٍ يبرز المشاريع الكبرى عبر شبكة تحريرية وحركة تمرير متزنة.',
+        en: 'Architectural monograph website spotlighting landmark spaces with calm pacing and editorial grids.',
+      },
+      challenge: {
+        ar: 'عرض صور معمارية ضخمة بدقة عالية مع إبقاء التركيز الكامل على الخطوط والمساحات البيضاء.',
+        en: 'Framing high-resolution architectural photography while honoring generous negative space and typography.',
+      },
+      solution: {
+        ar: 'تطوير معرض متجاوب بحركات كشف متدرجة ونظام تصنيف سلس يسهل استعراض الأعمال.',
+        en: 'Built a responsive monograph grid with restrained parallax pacing and seamless category transitions.',
+      },
+      impact: {
+        ar: '+4x طلبات استشارات دولية',
+        en: '4x inbound international studio inquiries',
+      },
+      tags: ['React', 'Editorial UI', 'Parallax', 'Responsive'],
+      image:
+        'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1600&auto=format&fit=crop',
+      liveUrl: '',
+      repoUrl: '',
+    },
+  ],
+};

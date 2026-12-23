@@ -1,0 +1,162 @@
+import { useState, useEffect, useRef, useCallback } from 'react';
+import { MotionConfig } from 'framer-motion';
+import Lenis from 'lenis';
+import { portfolioData } from './data/portfolioData';
+import { Navbar } from './components/Navbar';
+import { Hero } from './components/Hero';
+import { About } from './components/About';
+import { Projects } from './components/Projects';
+import { Workflow } from './components/Workflow';
+import { Contact } from './components/Contact';
+import { Footer } from './components/Footer';
+import { ProjectModal } from './components/ProjectModal';
+
+function App() {
+  const [lang, setLang] = useState(() => {
+    try {
+      return localStorage.getItem('jgi-lang') || 'ar';
+    } catch {
+      return 'ar';
+    }
+  });
+
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('jgi-theme') || 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+
+  const [selectedProject, setSelectedProject] = useState(null);
+  const lenisRef = useRef(null);
+  const content = portfolioData[lang];
+
+  // Sync HTML language, direction, and fonts
+  useEffect(() => {
+    const html = document.documentElement;
+    html.setAttribute('lang', lang);
+    html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    try {
+      localStorage.setItem('jgi-lang', lang);
+    } catch {
+      // ignore storage errors
+    }
+  }, [lang]);
+
+  // Sync dark/light mode class
+  useEffect(() => {
+    const html = document.documentElement;
+    if (theme === 'dark') {
+      html.classList.add('dark');
+    } else {
+      html.classList.remove('dark');
+    }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'dark' ? '#16181d' : '#f6f4ef');
+    }
+    try {
+      localStorage.setItem('jgi-theme', theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
+
+  // Weighted Lenis smooth scrolling with clean teardown
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.5,
+    });
+    lenisRef.current = lenis;
+
+    let rafId;
+    function raf(time) {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    }
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
+  // Pause Lenis background scroll while case-study modal is open
+  useEffect(() => {
+    if (!lenisRef.current) return;
+    if (selectedProject) {
+      lenisRef.current.stop();
+      document.body.style.overflow = 'hidden';
+    } else {
+      lenisRef.current.start();
+      document.body.style.overflow = '';
+    }
+  }, [selectedProject]);
+
+  const handleNavigate = useCallback((target) => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(target === '#top' ? 0 : target, {
+        offset: target === '#top' ? 0 : -40,
+        duration: 1.25,
+      });
+      return;
+    }
+    if (target === '#top') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div
+        className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] selection:bg-gold-base/30"
+        dir={lang === 'ar' ? 'rtl' : 'ltr'}
+      >
+        <Navbar
+          lang={lang}
+          setLang={setLang}
+          theme={theme}
+          toggleTheme={toggleTheme}
+          content={content}
+          onNavigate={handleNavigate}
+        />
+
+        <main>
+          <Hero content={content} lang={lang} onNavigate={handleNavigate} />
+          <About content={content} />
+          <Projects
+            content={content}
+            lang={lang}
+            onSelectProject={setSelectedProject}
+          />
+          <Workflow content={content} />
+          <Contact content={content} />
+        </main>
+
+        <Footer content={content} lang={lang} onNavigate={handleNavigate} />
+
+        <ProjectModal
+          project={selectedProject}
+          isOpen={Boolean(selectedProject)}
+          onClose={() => setSelectedProject(null)}
+          lang={lang}
+          content={content}
+        />
+      </div>
+    </MotionConfig>
+  );
+}
+
+export default App;

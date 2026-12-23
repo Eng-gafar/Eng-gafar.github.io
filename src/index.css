@@ -119,9 +119,8 @@ html.lenis body {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   overflow: hidden;
-  transition: border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.35s ease;
+  transition: border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease;
 }
 
 .surface-card::before {
@@ -177,9 +176,8 @@ html.lenis body {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   overflow: hidden;
-  transition: border-color 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.32s ease;
+  transition: border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease;
 }
 
 .skill-card::before {
@@ -210,8 +208,8 @@ html.lenis body {
 
 .glass-nav {
   background-color: var(--bg-glass);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-subtle);
 }
 

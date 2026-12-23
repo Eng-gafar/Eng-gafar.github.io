@@ -98,7 +98,7 @@ export const Navbar = ({ lang, setLang, theme, toggleTheme, content, onNavigate 
             'hidden lg:flex items-center gap-1 rounded-full px-2.5 py-2 border transition-all duration-300',
             scrolled
               ? 'border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 shadow-lg shadow-black/10'
-              : 'border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-xl'
+              : 'border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-md'
           )}
         >
           {navItems.map((item) => {
@@ -182,7 +182,7 @@ export const Navbar = ({ lang, setLang, theme, toggleTheme, content, onNavigate 
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: EASE_LUXURY }}
-            className="lg:hidden overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-base)]/95 backdrop-blur-xl mt-3"
+            className="lg:hidden overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-base)]/95 backdrop-blur-md mt-3"
           >
             <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col gap-1.5">
               {navItems.map((item) => (

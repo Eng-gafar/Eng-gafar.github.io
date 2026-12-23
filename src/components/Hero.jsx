@@ -57,7 +57,7 @@ export const Hero = ({ content, lang, onNavigate }) => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.08, ease: EASE_LUXURY }}
-              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-gold-base/30 bg-gold-base/[0.07] backdrop-blur-md mb-7"
+              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-gold-base/30 bg-gold-base/[0.07] backdrop-blur-sm mb-7"
             >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-base opacity-75" />
@@ -134,7 +134,7 @@ export const Hero = ({ content, lang, onNavigate }) => {
                   e.preventDefault();
                   onNavigate('#contact');
                 }}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 hover:border-gold-base/55 hover:bg-gold-base/10 text-[var(--text-primary)] font-semibold text-sm sm:text-base backdrop-blur-md transition-all duration-300 hover:-translate-y-1"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 hover:border-gold-base/55 hover:bg-gold-base/10 text-[var(--text-primary)] font-semibold text-sm sm:text-base backdrop-blur-sm transition-all duration-300 hover:-translate-y-1"
               >
                 <span>{content.hero.secondaryCta}</span>
               </a>
@@ -145,7 +145,7 @@ export const Hero = ({ content, lang, onNavigate }) => {
               initial={{ opacity: 0, y: 26 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.72, delay: 0.56, ease: EASE_LUXURY }}
-              className="max-w-lg mx-auto lg:mx-0 grid grid-cols-3 divide-x divide-[var(--border-subtle)] rtl:divide-x-reverse rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/60 backdrop-blur-xl py-4 px-2"
+              className="max-w-lg mx-auto lg:mx-0 grid grid-cols-3 divide-x divide-[var(--border-subtle)] rtl:divide-x-reverse rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/60 backdrop-blur-sm py-4 px-2"
             >
               {content.hero.stats.map((stat, idx) => (
                 <div key={idx} className="px-2 sm:px-3 text-center">

@@ -15,12 +15,12 @@ export const ConstellationBackground = ({ theme }) => {
 
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
@@ -36,11 +36,11 @@ export const ConstellationBackground = ({ theme }) => {
     const nodeAlphaScale = isDark ? 0.42 : 0.28;
     const lineAlphaScale = isDark ? 0.16 : 0.1;
 
-    // Adaptive particle count for buttery 60fps across screen sizes
+    // Lightweight particle count for buttery 60fps across screen sizes
     const area = width * height;
-    const count = Math.min(Math.max(Math.floor(area / 22000), 34), 78);
-    const maxDist = 148;
-    const mouseDist = 175;
+    const count = Math.min(Math.max(Math.floor(area / 32000), 26), 56);
+    const maxDist = 140;
+    const mouseDist = 165;
 
     const nodes = Array.from({ length: count }, () => ({
       x: Math.random() * width,
@@ -69,8 +69,11 @@ export const ConstellationBackground = ({ theme }) => {
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
 
-    let rafId;
+    let rafId = null;
+    let isVisible = !document.hidden;
+
     const render = () => {
+      if (!isVisible) return;
       ctx.clearRect(0, 0, width, height);
 
       for (let i = 0; i < nodes.length; i++) {
@@ -144,15 +147,27 @@ export const ConstellationBackground = ({ theme }) => {
         ctx.fill();
       }
 
-      if (!prefersReduced) {
+      if (!prefersReduced && isVisible) {
         rafId = requestAnimationFrame(render);
       }
     };
 
+    const handleVisibilityChange = () => {
+      isVisible = !document.hidden;
+      if (!isVisible && rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      } else if (isVisible && !prefersReduced && rafId === null) {
+        rafId = requestAnimationFrame(render);
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
     render();
 
     return () => {
-      cancelAnimationFrame(rafId);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseleave', handleMouseLeave);

@@ -127,7 +127,7 @@ export const About = ({ content, lang }) => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-charcoal-base via-charcoal-base/35 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-base/20 border border-gold-base/40 backdrop-blur-md text-gold-soft text-xs font-semibold mb-2.5">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-base/20 border border-gold-base/40 backdrop-blur-sm text-gold-soft text-xs font-semibold mb-2.5">
                   <Sparkles size={12} />
                   <span>{content.meta.availability}</span>
                 </div>

@@ -45,27 +45,27 @@ export const portfolioData = {
       capabilities: [
         {
           title: 'تصميم واجهات وتجربة المستخدم (UI/UX Design)',
-          desc: 'أنظمة تصميم متكاملة، نماذج تفاعلية، وهيكلة تجربة مستخدم واضحة وعالية التحويل.',
+          desc: 'أحوّل أفكارك إلى واجهات واضحة وسلسة تقلّل تشتت الزوار وترفع معدل التفاعل والتحويل من الزيارة الأولى.',
         },
         {
           title: 'هندسة وتطوير الواجهات الأمامية (Frontend Engineering)',
-          desc: 'تطوير سريع ونظيف باستخدام React وTypeScript وTailwind CSS مع دعم RTL كامل.',
+          desc: 'تحصل على موقع سريع، نظيف، ومتجاوب تماماً مع جميع الشاشات مع دعم مثالي للعربية (RTL) والإنجليزية.',
         },
         {
           title: 'الحركة التفاعلية والتفاصيل الدقيقة (Interactive Motion)',
-          desc: 'انتقالات سينمائية سلسة 60fps عبر Framer Motion وLenis تضفي إحساساً بالفخامة.',
+          desc: 'انتقالات سلسة 60fps مدروسة بعناية تمنح علامتك حضوراً فاخراً وتترك انطباعاً احترافياً لا يُنسى.',
         },
         {
           title: 'تطوير تطبيقات الموبايل (Mobile Apps)',
-          desc: 'تطبيقات حديثة ومتجاوبة تمنح المستخدمين تجربة سريعة ومتماسكة على مختلف الأجهزة.',
+          desc: 'بناء تجارب جوال حديثة وسريعة تجعل خدمتك في متناول عملائك بسلاسة على أنظمة الهواتف المختلفة.',
         },
         {
           title: 'المتاجر الإلكترونية ومعارض الأعمال (E-Commerce & Portfolios)',
-          desc: 'واجهات تجارية وبورتفوليوهات فاخرة تبرز هوية العلامة وتضاعف ثقة العملاء.',
+          desc: 'منصات عرض وبيع مصممة لإبراز قيمة منتجاتك وبناء ثقة فورية تدفع العملاء للتواصل أو الشراء.',
         },
         {
           title: 'تحسين الأداء والتهيئة العالمية (Performance & SEO)',
-          desc: 'رفع سرعة التحميل، إتاحة الوصول، وتهيئة المواقع لمحركات البحث بأعلى المعايير.',
+          desc: 'تحميل فائق السرعة وتهيئة تقنية متقنة لمحركات البحث تساعد موقعك على الوصول لجمهور أوسع بثبات.',
         },
       ],
       stackTitle: 'المهارات والأدوات',
@@ -227,27 +227,27 @@ export const portfolioData = {
       capabilities: [
         {
           title: 'UI/UX Design',
-          desc: 'Scalable design systems, interactive prototypes, and high-converting user journeys.',
+          desc: 'Clear, intuitive interfaces that cut friction and turn first-time visitors into confident clients.',
         },
         {
           title: 'Frontend Engineering',
-          desc: 'Clean, fast builds with React, TypeScript, and Tailwind CSS — including native RTL.',
+          desc: 'Fast, maintainable React and TypeScript builds that stay razor-sharp across every screen and RTL/LTR layout.',
         },
         {
           title: 'Interactive Motion',
-          desc: 'Smooth 60fps transitions powered by Framer Motion and Lenis for tactile polish.',
+          desc: 'Silky 60fps micro-interactions and scroll choreography that elevate your brand with effortless polish.',
         },
         {
           title: 'Mobile Apps',
-          desc: 'Modern, responsive mobile experiences delivering seamless speed across devices.',
+          desc: 'Responsive, modern mobile experiences that keep your product fast and seamless in every pocket.',
         },
         {
           title: 'E-Commerce & Portfolios',
-          desc: 'Bespoke storefronts and flagship portfolios crafted to elevate brand trust and conversion.',
+          desc: 'High-trust storefronts and flagship portfolios designed to showcase your value and drive inquiries.',
         },
         {
           title: 'Performance & SEO',
-          desc: 'Core Web Vitals tuning, accessibility, and search-ready engineering to global standards.',
+          desc: 'Lightning-fast load times and clean technical SEO built to help more customers discover your site.',
         },
       ],
       stackTitle: 'Skills & Technologies',

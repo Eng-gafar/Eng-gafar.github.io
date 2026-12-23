@@ -138,7 +138,7 @@ function App() {
 
           <main>
             <Hero content={content} lang={lang} onNavigate={handleNavigate} />
-            <About content={content} />
+            <About content={content} lang={lang} />
             <Projects
               content={content}
               lang={lang}

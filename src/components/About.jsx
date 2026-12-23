@@ -10,6 +10,7 @@ import {
   Layers,
   Award,
 } from 'lucide-react';
+import { SKILL_META } from './SkillIcons';
 import {
   VIEWPORT_CONFIG,
   fadeUpVariant,
@@ -26,7 +27,14 @@ const capabilityIcons = [
   Gauge,
 ];
 
-export const About = ({ content }) => {
+// Lightweight GPU spotlight tracker (no React re-renders)
+const handleCardSpotlight = (e) => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+  e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+};
+
+export const About = ({ content, lang }) => {
   return (
     <section
       id="about"
@@ -163,6 +171,7 @@ export const About = ({ content }) => {
                 <motion.article
                   key={idx}
                   variants={staggerItem}
+                  onMouseMove={handleCardSpotlight}
                   className="surface-card rounded-3xl p-7 sm:p-8 flex items-start gap-5 group/item"
                 >
                   <div className="relative z-10 h-12 w-12 shrink-0 rounded-2xl bg-gold-base/10 border border-gold-base/25 flex items-center justify-center text-[var(--gold-accent)] group-hover/item:bg-gold-base group-hover/item:text-charcoal-base transition-colors duration-300">
@@ -214,18 +223,42 @@ export const About = ({ content }) => {
               initial="hidden"
               whileInView="visible"
               viewport={VIEWPORT_CONFIG}
-              className="grid grid-cols-2 sm:grid-cols-4 gap-4"
+              className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5"
             >
-              {content.about.stack.map((tech) => (
-                <motion.div
-                  key={tech}
-                  variants={staggerItem}
-                  className="skill-chip rounded-2xl px-5 py-6 text-center font-semibold text-base text-[var(--text-primary)] hover:text-[var(--gold-accent)] cursor-default flex items-center justify-center gap-2.5 group"
-                >
-                  <span className="h-2 w-2 rounded-full bg-gold-base/60 group-hover:bg-gold-base transition-colors duration-300 shrink-0" />
-                  <span dir="ltr">{tech}</span>
-                </motion.div>
-              ))}
+              {content.about.stack.map((tech) => {
+                const meta = SKILL_META[tech];
+                const TechIcon = meta?.Icon;
+                return (
+                  <motion.div
+                    key={tech}
+                    variants={staggerItem}
+                    onMouseMove={handleCardSpotlight}
+                    style={{ '--skill-rgb': meta?.rgb || '212, 175, 55' }}
+                    className="skill-card rounded-3xl p-5 sm:p-6 flex items-center gap-4 group cursor-default"
+                  >
+                    <div
+                      className="relative z-10 h-13 w-13 shrink-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-base)]/80 flex items-center justify-center transition-transform duration-300 group-hover:scale-105"
+                      style={{ color: meta?.color || 'var(--gold-accent)' }}
+                    >
+                      {TechIcon && <TechIcon className="w-7 h-7" />}
+                    </div>
+
+                    <div className="relative z-10 min-w-0">
+                      <h4
+                        dir="ltr"
+                        className="text-lg font-bold text-[var(--text-primary)] leading-tight text-start"
+                      >
+                        {tech}
+                      </h4>
+                      {meta?.category && (
+                        <span className="inline-block mt-1 text-[11px] font-medium text-[var(--text-muted)] tracking-wide">
+                          {meta.category[lang]}
+                        </span>
+                      )}
+                    </div>
+                  </motion.div>
+                );
+              })}
             </motion.div>
           </div>
 

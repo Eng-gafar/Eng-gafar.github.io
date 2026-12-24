@@ -35,6 +35,26 @@ const handleCardSpotlight = (e) => {
   e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
 };
 
+const handleSkillTilt = (e) => {
+  if (window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;
+  const card = e.currentTarget;
+  const rect = card.getBoundingClientRect();
+  const x = (e.clientX - rect.left) / rect.width;
+  const y = (e.clientY - rect.top) / rect.height;
+  card.dataset.tilting = 'true';
+  card.style.setProperty('--tilt-x', `${(0.5 - y) * 14}deg`);
+  card.style.setProperty('--tilt-y', `${(x - 0.5) * 22}deg`);
+  card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+  card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+};
+
+const resetSkillTilt = (e) => {
+  const card = e.currentTarget;
+  card.dataset.tilting = 'false';
+  card.style.setProperty('--tilt-x', '0deg');
+  card.style.setProperty('--tilt-y', '0deg');
+};
+
 export const About = ({ content, lang }) => {
   return (
     <section
@@ -237,32 +257,36 @@ export const About = ({ content, lang }) => {
                   <motion.div
                     key={tech}
                     variants={staggerItem}
-                    whileHover={CARD_HOVER}
-                    onMouseMove={handleCardSpotlight}
-                    style={{ '--skill-rgb': meta?.rgb || '212, 175, 55' }}
-                    className="skill-card rounded-3xl p-5 sm:p-6 flex items-center gap-4 group cursor-default"
+                    className="h-full"
                   >
                     <div
-                      className="relative z-10 h-16 w-16 shrink-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-base)]/85 flex items-center justify-center transition-transform duration-300 group-hover:scale-105"
-                      style={{
-                        boxShadow: `inset 0 0 24px -10px rgba(${meta?.rgb || '212, 175, 55'}, 0.32)`,
-                      }}
+                      onPointerMove={handleSkillTilt}
+                      onPointerLeave={resetSkillTilt}
+                      style={{ '--skill-rgb': meta?.rgb || '212, 175, 55' }}
+                      className="skill-card h-full rounded-3xl p-5 sm:p-6 flex items-center gap-4 group cursor-default"
                     >
-                      {TechIcon && <TechIcon className="w-10 h-10" />}
-                    </div>
-
-                    <div className="relative z-10 min-w-0">
-                      <h4
-                        dir="ltr"
-                        className="text-lg font-bold text-[var(--text-primary)] leading-tight text-start"
+                      <div
+                        className="skill-icon relative z-10 h-16 w-16 shrink-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-base)]/85 flex items-center justify-center transition-transform duration-300 group-hover:scale-105"
+                        style={{
+                          boxShadow: `inset 0 0 24px -10px rgba(${meta?.rgb || '212, 175, 55'}, 0.32)`,
+                        }}
                       >
-                        {tech}
-                      </h4>
-                      {meta?.category && (
-                        <span className="inline-block mt-1.5 text-xs font-medium text-[var(--text-muted)] tracking-wide">
-                          {meta.category[lang]}
-                        </span>
-                      )}
+                        {TechIcon && <TechIcon className="w-10 h-10" />}
+                      </div>
+
+                      <div className="skill-copy relative z-10 min-w-0">
+                        <h4
+                          dir="ltr"
+                          className="text-lg font-bold text-[var(--text-primary)] leading-tight text-start"
+                        >
+                          {tech}
+                        </h4>
+                        {meta?.category && (
+                          <span className="inline-block mt-1.5 text-xs font-medium text-[var(--text-muted)] tracking-wide">
+                            {meta.category[lang]}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </motion.div>
                 );

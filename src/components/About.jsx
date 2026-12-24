@@ -36,7 +36,7 @@ const handleCardSpotlight = (e) => {
 };
 
 const handleSkillTilt = (e) => {
-  if (window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;
+  if (e.pointerType === 'touch' || window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;
   const card = e.currentTarget;
   const rect = card.getBoundingClientRect();
   const x = (e.clientX - rect.left) / rect.width;
@@ -195,20 +195,24 @@ export const About = ({ content, lang }) => {
                 <motion.article
                   key={idx}
                   variants={staggerItem}
-                  whileHover={CARD_HOVER}
-                  onMouseMove={handleCardSpotlight}
-                  className="surface-card rounded-3xl p-7 sm:p-8 flex items-start gap-5 group/item"
+                  className="h-full"
                 >
-                  <div className="relative z-10 h-12 w-12 shrink-0 rounded-2xl bg-gold-base/10 border border-gold-base/25 flex items-center justify-center text-[var(--gold-accent)] group-hover/item:bg-gold-base group-hover/item:text-charcoal-base transition-colors duration-300">
-                    <Icon size={21} />
-                  </div>
-                  <div className="relative z-10 min-w-0">
-                    <h4 className="text-lg sm:text-xl font-bold text-[var(--text-primary)] mb-2 group-hover/item:text-[var(--gold-accent)] transition-colors duration-300">
-                      {cap.title}
-                    </h4>
-                    <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-                      {cap.desc}
-                    </p>
+                  <div
+                    onPointerMove={handleSkillTilt}
+                    onPointerLeave={resetSkillTilt}
+                    className="surface-card tilt-card service-tilt h-full rounded-3xl p-7 sm:p-8 flex items-start gap-5 group/item"
+                  >
+                    <div className="service-icon relative z-10 h-12 w-12 shrink-0 rounded-2xl bg-gold-base/10 border border-gold-base/25 flex items-center justify-center text-[var(--gold-accent)] group-hover/item:bg-gold-base group-hover/item:text-charcoal-base transition-colors duration-300">
+                      <Icon size={21} />
+                    </div>
+                    <div className="service-copy relative z-10 min-w-0">
+                      <h4 className="text-lg sm:text-xl font-bold text-[var(--text-primary)] mb-2 group-hover/item:text-[var(--gold-accent)] transition-colors duration-300">
+                        {cap.title}
+                      </h4>
+                      <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+                        {cap.desc}
+                      </p>
+                    </div>
                   </div>
                 </motion.article>
               );

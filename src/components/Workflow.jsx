@@ -1,103 +1,210 @@
-import { motion } from 'framer-motion';
-import { Compass, PenTool, Terminal, Rocket } from 'lucide-react';
-import {
-  VIEWPORT_CONFIG,
-  fadeUpVariant,
-  staggerContainer,
-  staggerItem,
-} from '../utils/motion';
+import { useRef, useState } from 'react';
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
+import { Compass, PenTool, Terminal, Rocket, Check, Layers, MousePointer2, Sparkles } from 'lucide-react';
 
 const stepIcons = [Compass, PenTool, Terminal, Rocket];
 
+const Scene = ({ step, index, reduceMotion }) => {
+  const enter = reduceMotion ? { duration: 0.01 } : { duration: 0.38, ease: [0.22, 1, 0.36, 1] };
+
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.div
+        key={index}
+        initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.985, filter: 'blur(3px)' }}
+        animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+        exit={{ opacity: 0, y: -8, scale: 0.99, filter: 'blur(2px)' }}
+        transition={enter}
+        className="relative w-full max-w-xl"
+        aria-live="polite"
+      >
+        <div className="rounded-[1.75rem] border border-white/10 bg-[#0b1020]/90 p-5 shadow-[0_28px_90px_-35px_rgba(0,0,0,.9)] sm:p-7">
+          <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-4">
+            <div className="flex items-center gap-2.5" dir="ltr">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#ff6b79]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#f7c96b]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#66d6a6]" />
+            </div>
+            <span className="font-mono text-[10px] tracking-[.18em] text-white/35" dir="ltr">JA — {step.number}</span>
+          </div>
+
+          {index === 0 && (
+            <div className="grid min-h-56 grid-cols-[1fr_auto] items-center gap-5">
+              <div className="space-y-3">
+                <div className="h-2 w-16 rounded-full bg-violet-300/80" />
+                <div className="h-3 w-4/5 rounded-full bg-white/80" />
+                <div className="h-2 w-full rounded-full bg-white/15" />
+                <div className="h-2 w-3/4 rounded-full bg-white/10" />
+                <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-violet-300/20 bg-violet-400/10 px-3 py-2 text-[10px] text-violet-100/80">
+                  <MousePointer2 size={12} />
+                  <span>{step.deliverable}</span>
+                </div>
+              </div>
+              <div className="relative grid h-28 w-28 place-items-center rounded-full border border-violet-300/25 bg-violet-300/[.06] sm:h-36 sm:w-36">
+                <span className="absolute inset-3 rounded-full border border-dashed border-violet-200/20" />
+                <span className="absolute inset-7 rounded-full border border-violet-200/15" />
+                <Compass size={36} strokeWidth={1.2} className="text-violet-200" />
+                <span className="absolute -end-1 top-1/4 h-2 w-2 rounded-full bg-violet-200 shadow-[0_0_16px_4px_rgba(167,139,250,.65)]" />
+              </div>
+            </div>
+          )}
+
+          {index === 1 && (
+            <div className="min-h-56">
+              <div className="mb-4 flex items-center justify-between">
+                <div className="space-y-2"><div className="h-2 w-20 rounded-full bg-white/70" /><div className="h-2 w-32 rounded-full bg-white/15" /></div>
+                <span className="grid h-9 w-9 place-items-center rounded-xl border border-violet-200/20 bg-violet-300/10 text-violet-100"><PenTool size={17} /></span>
+              </div>
+              <div className="grid grid-cols-[1.25fr_.75fr] gap-3">
+                <div className="rounded-2xl border border-white/10 bg-white/[.035] p-3">
+                  <div className="mb-3 h-20 rounded-xl bg-gradient-to-br from-violet-300/35 via-indigo-400/15 to-cyan-200/10" />
+                  <div className="mb-2 h-2 w-2/3 rounded-full bg-white/65" />
+                  <div className="h-2 w-full rounded-full bg-white/10" />
+                  <div className="mt-3 h-7 w-20 rounded-full bg-violet-300/80" />
+                </div>
+                <div className="space-y-3 rounded-2xl border border-white/10 bg-white/[.035] p-3">
+                  <div className="flex gap-1.5"><i className="h-4 w-4 rounded-full bg-violet-300" /><i className="h-4 w-4 rounded-full bg-indigo-300" /><i className="h-4 w-4 rounded-full bg-cyan-200" /></div>
+                  <div className="h-2 rounded-full bg-white/20" /><div className="h-2 w-4/5 rounded-full bg-white/10" />
+                  <div className="mt-4 flex h-12 items-center justify-center rounded-xl border border-dashed border-white/15"><Layers size={17} className="text-white/40" /></div>
+                </div>
+              </div>
+              <p className="mt-3 truncate text-[10px] text-white/40">{step.deliverable}</p>
+            </div>
+          )}
+
+          {index === 2 && (
+            <div className="min-h-56 rounded-2xl border border-emerald-300/15 bg-[#080d18] p-4 sm:p-5" dir="ltr">
+              <div className="mb-5 flex items-center gap-2 text-[10px] text-white/40"><Terminal size={14} /><span>production / build</span><span className="ms-auto text-emerald-300">● ready</span></div>
+              <div className="space-y-3 font-mono text-[11px] sm:text-xs">
+                <p className="text-violet-200"><span className="text-white/30">01</span> const experience = {'{'}</p>
+                <p className="ps-7 text-cyan-100/80"><span className="text-white/30">02</span> responsive: true,</p>
+                <p className="ps-7 text-cyan-100/80"><span className="text-white/30">03</span> motion: <span className="text-emerald-200">'intentional'</span>,</p>
+                <p className="ps-7 text-cyan-100/80"><span className="text-white/30">04</span> performance: <span className="text-emerald-200">'fast'</span></p>
+                <p className="text-violet-200"><span className="text-white/30">05</span> {'}'};</p>
+              </div>
+              <div className="mt-5 flex items-center gap-2 border-t border-white/10 pt-4 text-[10px] text-white/45"><Check size={13} className="text-emerald-300" />{step.deliverable}</div>
+            </div>
+          )}
+
+          {index === 3 && (
+            <div className="grid min-h-56 place-items-center rounded-2xl border border-white/10 bg-[radial-gradient(circle_at_50%_35%,rgba(139,117,255,.2),transparent_48%),linear-gradient(145deg,rgba(255,255,255,.04),transparent)] p-6 text-center">
+              <div>
+                <div className="relative mx-auto mb-4 grid h-20 w-20 place-items-center rounded-[1.6rem] border border-violet-200/30 bg-violet-300/10 text-violet-100 shadow-[0_0_55px_-14px_rgba(155,130,255,.8)]">
+                  <Rocket size={34} strokeWidth={1.3} />
+                  <span className="absolute -end-1 -top-1 h-4 w-4 rounded-full border-2 border-[#101626] bg-emerald-300" />
+                </div>
+                <div className="mb-2 flex items-center justify-center gap-2 text-sm font-semibold text-white/85"><Sparkles size={14} className="text-violet-200" />{step.title}</div>
+                <p className="text-xs text-white/45">{step.deliverable}</p>
+                <div className="mt-5 flex justify-center gap-1.5" aria-hidden="true"><span className="h-1 w-10 rounded-full bg-violet-200/70" /><span className="h-1 w-6 rounded-full bg-violet-200/35" /><span className="h-1 w-3 rounded-full bg-violet-200/15" /></div>
+              </div>
+            </div>
+          )}
+
+          <div className="mt-5 flex items-center justify-between gap-4">
+            <span className="text-xs font-semibold text-white/75">{step.title}</span>
+            <span className="shrink-0 font-mono text-xs text-violet-200/75" dir="ltr">{step.number} / 04</span>
+          </div>
+        </div>
+      </motion.div>
+    </AnimatePresence>
+  );
+};
+
 export const Workflow = ({ content }) => {
+  const sectionRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end end'] });
+
+  useMotionValueEvent(scrollYProgress, 'change', (progress) => {
+    if (typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches) {
+      const nextIndex = Math.min(3, Math.floor(progress * 4));
+      setActiveIndex((current) => current === nextIndex ? current : nextIndex);
+    }
+  });
+
+  const steps = content.workflow.steps;
+  const activeStep = steps[activeIndex] || steps[0];
+  const handleStepSelect = (index) => setActiveIndex(index);
+
   return (
     <section
+      ref={sectionRef}
       id="workflow"
-      className="relative py-24 sm:py-32 bg-[var(--bg-surface-alt)] overflow-hidden"
+      className="relative bg-[var(--bg-surface-alt)] lg:min-h-[230svh]"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-gold-base/30 to-transparent"
-      />
-
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        {/* Heading */}
-        <motion.div
-          variants={fadeUpVariant}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_CONFIG}
-          className="text-center max-w-2xl mx-auto mb-16 sm:mb-20"
-        >
-          <div className="inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[var(--gold-accent)] mb-4">
-            <span className="h-px w-8 bg-gold-base/70" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-300/30 to-transparent" />
+      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:sticky lg:top-16 lg:flex lg:min-h-[calc(100svh-4rem)] lg:flex-col lg:justify-center lg:py-8">
+        <div className="mb-9 max-w-3xl lg:mb-10">
+          <div className="mb-4 inline-flex items-center gap-2 text-xs font-bold text-[var(--gold-accent)]">
+            <span className="h-px w-8 bg-violet-300/70" />
             <span>{content.workflow.eyebrow}</span>
-            <span className="h-px w-8 bg-gold-base/70" />
           </div>
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.2] mb-4">
+          <h2 className="mb-4 text-3xl font-bold leading-[1.2] tracking-tight text-[var(--text-primary)] sm:text-5xl">
             {content.workflow.title}
           </h2>
-          <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
+          <p className="max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
             {content.workflow.subtitle}
           </p>
-        </motion.div>
+        </div>
 
-        {/* Timeline Grid */}
-        <div className="relative">
-          {/* Connecting golden line (Desktop) */}
-          <div
-            aria-hidden="true"
-            className="hidden lg:block absolute top-11 inset-x-10 h-px bg-gradient-to-r from-transparent via-gold-base/45 to-transparent"
-          />
-
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT_CONFIG}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10"
-          >
-            {content.workflow.steps.map((step, index) => {
-              const Icon = stepIcons[index] || Compass;
-              return (
-                <motion.div
-                  key={step.number}
-                  variants={staggerItem}
-                  className="surface-card rounded-3xl p-7 flex flex-col justify-between group hover:-translate-y-1.5 relative overflow-hidden"
-                >
-                  {/* Soft hover glow */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -top-12 -end-12 w-32 h-32 rounded-full bg-gold-base/10 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                  />
-
-                  <div className="relative z-10">
-                    <div className="flex items-center justify-between mb-6">
-                      <span className="h-12 w-12 rounded-2xl bg-gold-base/12 border border-gold-base/30 text-[var(--gold-accent)] flex items-center justify-center group-hover:bg-gold-base group-hover:text-charcoal-base transition-colors duration-350">
-                        <Icon size={20} />
-                      </span>
-                      <span className="text-3xl font-extrabold text-gold-base/25 group-hover:text-gold-base/55 transition-colors duration-300 tabular-nums">
-                        {step.number}
-                      </span>
-                    </div>
-
-                    <h3 className="text-xl font-bold text-[var(--text-primary)] mb-3">
-                      {step.title}
-                    </h3>
-                    <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                      {step.desc}
-                    </p>
-                  </div>
-
-                  <div className="relative z-10 mt-6 pt-4 border-t border-[var(--border-subtle)]">
-                    <span className="inline-block text-[11px] font-semibold text-[var(--gold-accent)]">
-                      {step.deliverable}
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <div className="relative space-y-2" role="tablist" aria-label={content.workflow.eyebrow}>
+              <div className="absolute bottom-5 top-5 start-[1.15rem] w-px bg-[var(--border-subtle)]" aria-hidden="true" />
+              {steps.map((step, index) => {
+                const Icon = stepIcons[index] || Compass;
+                const selected = index === activeIndex;
+                return (
+                  <button
+                    key={step.number}
+                    type="button"
+                    role="tab"
+                    id={`workflow-tab-${index}`}
+                    aria-selected={selected}
+                    aria-controls="workflow-panel"
+                    onClick={() => handleStepSelect(index)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+                        event.preventDefault();
+                        const next = (index + 1) % steps.length;
+                        handleStepSelect(next);
+                        document.getElementById(`workflow-tab-${next}`)?.focus();
+                      } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+                        event.preventDefault();
+                        const next = (index - 1 + steps.length) % steps.length;
+                        handleStepSelect(next);
+                        document.getElementById(`workflow-tab-${next}`)?.focus();
+                      }
+                    }}
+                    className={`group relative z-10 flex w-full items-center gap-4 rounded-2xl border p-3.5 text-start transition-[background-color,border-color,transform] duration-200 sm:p-4 ${selected ? 'border-violet-300/35 bg-violet-300/[.08] shadow-[0_12px_38px_-22px_rgba(139,117,255,.7)]' : 'border-transparent hover:border-[var(--border-subtle)] hover:bg-white/[.025]'}`}
+                  >
+                    <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl border transition-colors duration-200 ${selected ? 'border-violet-200/35 bg-violet-300/15 text-violet-100' : 'border-[var(--border-subtle)] bg-[var(--bg-base)] text-[var(--text-muted)] group-hover:text-[var(--text-primary)]'}`}>
+                      <Icon size={18} />
                     </span>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </motion.div>
+                    <span className="min-w-0 flex-1">
+                      <span className={`block text-sm font-semibold transition-colors ${selected ? 'text-[var(--text-primary)]' : 'text-[var(--text-secondary)]'}`}>{step.title}</span>
+                      <span className="mt-1 block truncate text-xs text-[var(--text-muted)]">{step.deliverable}</span>
+                    </span>
+                    <span className={`font-mono text-xs tabular-nums ${selected ? 'text-violet-200' : 'text-[var(--text-muted)]'}`} dir="ltr">{step.number}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div id="workflow-panel" role="tabpanel" aria-labelledby={`workflow-tab-${activeIndex}`} className="lg:col-span-7">
+            <div className="mb-5 flex items-center justify-between gap-4">
+              <h3 className="text-xl font-bold text-[var(--text-primary)] sm:text-2xl">{activeStep.title}</h3>
+              <span className="text-xs text-[var(--text-muted)]" dir="ltr">{String(activeIndex + 1).padStart(2, '0')} / 04</span>
+            </div>
+            <p className="mb-6 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">{activeStep.desc}</p>
+            <Scene step={activeStep} index={activeIndex} reduceMotion={reduceMotion} />
+          </div>
+        </div>
+
+        <div className="mt-8 hidden h-1 overflow-hidden rounded-full bg-[var(--border-subtle)] lg:block" aria-hidden="true">
+          <motion.div className="h-full origin-start rounded-full bg-gradient-to-r from-violet-500 to-cyan-300" style={{ scaleX: scrollYProgress }} />
         </div>
       </div>
     </section>

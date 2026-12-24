@@ -5,6 +5,7 @@ import { portfolioData } from './data/portfolioData';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
+import { Workflow } from './components/Workflow';
 import { Projects } from './components/Projects';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
@@ -139,6 +140,7 @@ function App() {
           <main>
             <Hero content={content} lang={lang} onNavigate={handleNavigate} />
             <About content={content} lang={lang} />
+            <Workflow content={content} />
             <Projects
               content={content}
               lang={lang}

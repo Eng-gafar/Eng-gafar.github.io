@@ -82,6 +82,21 @@ body {
 .skill-card[data-tilting="false"] { transition: transform .38s cubic-bezier(.22,1,.36,1), border-color .25s ease, box-shadow .25s ease; }
 .skill-card .skill-icon { transform: translateZ(28px); }
 .skill-card .skill-copy { transform: translateZ(16px); }
+.tilt-card {
+  transform: perspective(1250px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--card-lift, 0px));
+  transform-style: preserve-3d;
+  transition: transform .48s cubic-bezier(.22,1,.36,1), border-color .3s ease, box-shadow .4s ease;
+  will-change: transform;
+}
+.tilt-card[data-tilting="true"] { transition: transform 0ms, border-color .2s ease, box-shadow .2s ease; }
+.tilt-card[data-tilting="false"] { transition: transform .52s cubic-bezier(.22,1,.36,1), border-color .3s ease, box-shadow .4s ease; }
+.tilt-card:hover { --card-lift: -7px; }
+.surface-card.tilt-card:hover { transform: perspective(1250px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--card-lift, -7px)); }
+.service-icon { transform: translateZ(38px); }
+.service-copy { transform: translateZ(22px); }
+.project-tilt .project-media { transform: translateZ(8px); transform-style: preserve-3d; }
+.project-image { transform: translate3d(var(--image-x, 0px), var(--image-y, 0px), 18px) scale(1.04); }
+.project-copy { transform: translateZ(30px); }
 .surface-card::before, .skill-card::before {
   content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; opacity: 0; z-index: 0;
   background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(162, 143, 255, .24), transparent 70%);
@@ -94,9 +109,9 @@ body {
 }
 .surface-card:hover, .skill-card:hover {
   border-color: rgba(151, 126, 255, .55);
-  box-shadow: 0 24px 55px -25px rgba(0, 0, 0, .68), 0 0 34px -15px rgba(132, 105, 255, .3);
+  box-shadow: 0 28px 64px -34px rgba(2, 6, 23, .78), 0 0 30px -18px rgba(91, 108, 255, .34);
 }
-.skill-card:hover { box-shadow: 0 32px 64px -32px rgba(0, 0, 0, .78), 0 0 40px -18px rgba(143, 120, 255, .42); }
+.skill-card:hover { box-shadow: 0 32px 64px -32px rgba(2, 6, 23, .82), 0 0 36px -18px rgba(91, 108, 255, .38); }
 .surface-card:hover { transform: translateY(-3px); }
 .surface-card:hover::before, .skill-card:hover::before { opacity: 1; }
 .surface-card:hover::after { left: 100%; }

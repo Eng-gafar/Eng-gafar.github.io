@@ -74,9 +74,17 @@ body {
   overflow: hidden;
   transition: border-color .35s cubic-bezier(.22,1,.36,1), background-color .3s ease, transform .4s cubic-bezier(.22,1,.36,1), box-shadow .4s ease;
 }
+.skill-card {
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+}
+.skill-card[data-tilting="true"] { transition: transform 0ms, border-color .2s ease, box-shadow .2s ease; will-change: transform; }
+.skill-card[data-tilting="false"] { transition: transform .38s cubic-bezier(.22,1,.36,1), border-color .25s ease, box-shadow .25s ease; }
+.skill-card .skill-icon { transform: translateZ(28px); }
+.skill-card .skill-copy { transform: translateZ(16px); }
 .surface-card::before, .skill-card::before {
   content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; opacity: 0; z-index: 0;
-  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(139, 112, 255, .15), transparent 70%);
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(162, 143, 255, .24), transparent 70%);
   transition: opacity .4s cubic-bezier(.22,1,.36,1);
 }
 .surface-card::after {
@@ -88,6 +96,7 @@ body {
   border-color: rgba(151, 126, 255, .55);
   box-shadow: 0 24px 55px -25px rgba(0, 0, 0, .68), 0 0 34px -15px rgba(132, 105, 255, .3);
 }
+.skill-card:hover { box-shadow: 0 32px 64px -32px rgba(0, 0, 0, .78), 0 0 40px -18px rgba(143, 120, 255, .42); }
 .surface-card:hover { transform: translateY(-3px); }
 .surface-card:hover::before, .skill-card:hover::before { opacity: 1; }
 .surface-card:hover::after { left: 100%; }

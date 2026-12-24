@@ -31,8 +31,8 @@ export const ConstellationBackground = ({ theme }) => {
     resize();
 
     const isDark = theme === 'dark';
-    const nodeColor = isDark ? '240, 215, 140' : '168, 128, 22';
-    const lineColor = isDark ? '212, 175, 55' : '150, 114, 20';
+    const nodeColor = isDark ? '196, 184, 255' : '102, 82, 205';
+    const lineColor = isDark ? '139, 124, 255' : '101, 112, 205';
     const nodeAlphaScale = isDark ? 0.42 : 0.28;
     const lineAlphaScale = isDark ? 0.16 : 0.1;
 
@@ -139,7 +139,7 @@ export const ConstellationBackground = ({ theme }) => {
           }
         }
 
-        // Draw soft golden star node
+        // Draw a soft violet signal node
         const twinkle = 0.78 + Math.sin(n.pulse) * 0.22;
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);

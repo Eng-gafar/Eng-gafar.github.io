@@ -122,7 +122,7 @@ export const Hero = ({ content, lang, onNavigate }) => {
                   e.preventDefault();
                   onNavigate('#projects');
                 }}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-gold-base hover:bg-gold-soft text-charcoal-base font-bold text-sm sm:text-base transition-all duration-300 shadow-[0_18px_40px_-14px_rgba(212,175,55,0.65)] hover:-translate-y-1"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-gold-base hover:bg-gold-soft text-charcoal-base font-bold text-sm sm:text-base transition-all duration-300 shadow-[0_18px_40px_-14px_rgba(125,103,255,0.58)] hover:-translate-y-1"
               >
                 <span>{content.hero.primaryCta}</span>
                 <ArrowIcon size={18} />
@@ -190,7 +190,7 @@ export const Hero = ({ content, lang, onNavigate }) => {
                   />
 
                   <div className="relative z-10 flex flex-col items-center text-center px-6">
-                    <div className="h-24 w-24 rounded-full border border-gold-base/40 bg-gold-base/10 flex items-center justify-center text-[var(--gold-accent)] mb-5 shadow-[0_0_40px_-8px_rgba(212,175,55,0.4)]">
+                  <div className="h-24 w-24 rounded-full border border-gold-base/40 bg-gold-base/10 flex items-center justify-center text-[var(--gold-accent)] mb-5 shadow-[0_0_40px_-8px_rgba(125,103,255,0.4)]">
                       <User size={40} strokeWidth={1.5} />
                     </div>
                     <p

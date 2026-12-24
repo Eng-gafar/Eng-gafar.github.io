@@ -69,7 +69,7 @@ export const Navbar = ({ lang, setLang, theme, toggleTheme, content, onNavigate 
       <motion.div
         style={{ scaleX, transformOrigin: isRtl ? '100% 50%' : '0% 50%' }}
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-gold-base/40 via-gold-soft to-gold-base"
+        className="pointer-events-none absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-violet-400/60 via-violet-300 to-cyan-200"
       />
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between gap-4">
@@ -80,7 +80,7 @@ export const Navbar = ({ lang, setLang, theme, toggleTheme, content, onNavigate 
           className="group flex items-center gap-3 shrink-0"
           aria-label="Jaafar Ghadeer Idris"
         >
-          <span className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-gold-base/45 bg-gold-base/10 text-[var(--gold-accent)] font-bold italic text-base transition-all duration-300 group-hover:bg-gold-base group-hover:text-charcoal-base group-hover:border-gold-base group-hover:shadow-[0_0_24px_rgba(212,175,55,0.4)]">
+          <span className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-gold-base/45 bg-gold-base/10 text-[var(--gold-accent)] font-bold italic text-base transition-all duration-300 group-hover:bg-gold-base group-hover:text-charcoal-base group-hover:border-gold-base group-hover:shadow-[0_0_24px_rgba(139,124,255,0.45)]">
             J
           </span>
           <span
@@ -120,7 +120,7 @@ export const Navbar = ({ lang, setLang, theme, toggleTheme, content, onNavigate 
                   <motion.span
                     layoutId="navPillBorder"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="pointer-events-none absolute inset-0 rounded-full border border-gold-base/55 bg-gold-base/[0.09] shadow-[0_0_20px_-6px_rgba(212,175,55,0.45)]"
+                    className="pointer-events-none absolute inset-0 rounded-full border border-gold-base/55 bg-gold-base/[0.09] shadow-[0_0_20px_-6px_rgba(139,124,255,0.4)]"
                   />
                 )}
                 <span className="relative z-10">{item.label}</span>

@@ -11,6 +11,7 @@ import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { ProjectModal } from './components/ProjectModal';
 import { ConstellationBackground } from './components/ConstellationBackground';
+import { JourneySignal } from './components/JourneySignal';
 
 function App() {
   const [lang, setLang] = useState(() => {
@@ -126,6 +127,7 @@ function App() {
         dir={lang === 'ar' ? 'rtl' : 'ltr'}
       >
         <ConstellationBackground theme={theme} />
+        <JourneySignal content={content} onNavigate={handleNavigate} />
 
         <div className="relative z-10">
           <Navbar

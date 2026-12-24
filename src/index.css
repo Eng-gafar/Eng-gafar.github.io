@@ -119,6 +119,14 @@ body {
 .gold-text-gradient { background: linear-gradient(125deg, #d0c5ff 0%, #9c83ff 42%, #657dff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .ambient-orb { background: radial-gradient(circle, rgba(123, 91, 255, var(--glow-opacity)) 0%, rgba(82, 126, 255, .07) 42%, transparent 70%); }
 
+/* A single navigation signal links the chapters of the page. */
+.journey-rail { filter: drop-shadow(0 4px 18px rgba(5, 8, 20, .28)); }
+.journey-node { -webkit-tap-highlight-color: transparent; }
+.journey-tooltip { max-width: min(15rem, 40vw); }
+@media (prefers-reduced-motion: reduce) {
+  .journey-rail *, .journey-rail *::before, .journey-rail *::after { transition-duration: .01ms !important; }
+}
+
 /* Motion details */
 @keyframes float-soft { 0%, 100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-9px,0); } }
 @keyframes violet-breathe { 0%, 100% { opacity: .48; } 50% { opacity: .85; } }

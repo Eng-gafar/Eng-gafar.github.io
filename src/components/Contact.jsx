@@ -266,7 +266,7 @@ export const Contact = ({ content }) => {
 
                   <button
                     type="submit"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-9 py-4 rounded-full bg-gold-base hover:bg-gold-soft text-charcoal-base font-bold text-sm transition-all duration-300 shadow-[0_14px_34px_-12px_rgba(212,175,55,0.6)] hover:-translate-y-0.5 cursor-pointer group"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-9 py-4 rounded-full bg-gold-base hover:bg-gold-soft text-charcoal-base font-bold text-sm transition-all duration-300 shadow-[0_14px_34px_-12px_rgba(125,103,255,0.5)] hover:-translate-y-0.5 cursor-pointer group"
                   >
                     <span>{content.contact.form.send}</span>
                     <Send

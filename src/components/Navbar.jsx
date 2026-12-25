@@ -1,8 +1,9 @@
 import { useState, useEffect, useMemo } from 'react';
-import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Globe, Sun, Moon, Menu, X } from 'lucide-react';
 import { cn } from '../utils/cn';
 import { EASE_LUXURY } from '../lib/motion';
+import { portfolioConfig } from '../data/portfolioConfig';
 
 export const Navbar = ({ lang, setLang, theme, toggleTheme, content, onNavigate }) => {
   const [scrolled, setScrolled] = useState(false);
@@ -10,13 +11,6 @@ export const Navbar = ({ lang, setLang, theme, toggleTheme, content, onNavigate 
   const [hoveredKey, setHoveredKey] = useState(null);
   const [activeKey, setActiveKey] = useState('about');
   const isRtl = lang === 'ar';
-
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 30,
-    restDelta: 0.001,
-  });
 
   const navItems = useMemo(
     () => [
@@ -65,29 +59,16 @@ export const Navbar = ({ lang, setLang, theme, toggleTheme, content, onNavigate 
         scrolled ? 'glass-nav py-3 shadow-lg shadow-black/15' : 'py-5 bg-transparent'
       )}
     >
-      {/* Subtle GPU scroll-progress hairline */}
-      <motion.div
-        style={{ scaleX, transformOrigin: isRtl ? '100% 50%' : '0% 50%' }}
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-violet-400/60 via-violet-300 to-cyan-200"
-      />
-
       <div className="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between gap-4">
-        {/* Monogram Logo + Slanted Name (no subtitle) */}
+        {/* Compact mark: the hero already introduces the portfolio owner. */}
         <a
           href="#top"
           onClick={(e) => handleLinkClick(e, { href: '#top' })}
-          className="group flex items-center gap-3 shrink-0"
-          aria-label="Jaafar Ghadeer Idris"
+          className="group flex items-center shrink-0"
+          aria-label={isRtl ? 'العودة إلى بداية الصفحة' : 'Back to top'}
         >
-          <span className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-gold-base/45 bg-gold-base/10 text-[var(--gold-accent)] font-bold italic text-base transition-all duration-300 group-hover:bg-gold-base group-hover:text-charcoal-base group-hover:border-gold-base group-hover:shadow-[0_0_24px_rgba(139,124,255,0.45)]">
-            J
-          </span>
-          <span
-            className="text-lg sm:text-[1.15rem] font-bold italic tracking-tight text-[var(--text-primary)] group-hover:text-[var(--gold-accent)] transition-colors duration-300"
-            style={{ transform: isRtl ? 'skewX(-8deg)' : undefined }}
-          >
-            {isRtl ? 'جعفر ادريس' : 'Jaafar Idris'}
+          <span className="relative flex h-10 min-w-10 items-center justify-center rounded-xl border border-gold-base/35 bg-gold-base/10 px-2 text-[var(--gold-accent)] font-bold text-sm tracking-tight transition-colors duration-300 group-hover:bg-gold-base group-hover:text-charcoal-base">
+            {portfolioConfig.brand.initials}
           </span>
         </a>
 
@@ -120,7 +101,7 @@ export const Navbar = ({ lang, setLang, theme, toggleTheme, content, onNavigate 
                   <motion.span
                     layoutId="navPillBorder"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="pointer-events-none absolute inset-0 rounded-full border border-gold-base/55 bg-gold-base/[0.09] shadow-[0_0_20px_-6px_rgba(139,124,255,0.4)]"
+                    className="pointer-events-none absolute inset-0 rounded-full border border-gold-base/55 bg-gold-base/[0.09]"
                   />
                 )}
                 <span className="relative z-10">{item.label}</span>
@@ -134,7 +115,7 @@ export const Navbar = ({ lang, setLang, theme, toggleTheme, content, onNavigate 
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-label={theme === 'dark' ? (isRtl ? 'تفعيل المظهر الفاتح' : 'Switch to light mode') : (isRtl ? 'تفعيل المظهر الداكن' : 'Switch to dark mode')}
             className="h-10 w-10 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 hover:border-gold-base/50 text-[var(--text-secondary)] hover:text-[var(--gold-accent)] flex items-center justify-center transition-all duration-300 cursor-pointer"
           >
             <AnimatePresence mode="wait" initial={false}>
@@ -166,7 +147,9 @@ export const Navbar = ({ lang, setLang, theme, toggleTheme, content, onNavigate 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label="Toggle menu"
+            aria-label={isRtl ? 'تبديل قائمة التنقل' : 'Toggle navigation menu'}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
             className="lg:hidden h-10 w-10 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 text-[var(--text-primary)] flex items-center justify-center hover:border-gold-base/50 transition-colors cursor-pointer"
           >
             {mobileOpen ? <X size={18} /> : <Menu size={18} />}
@@ -178,6 +161,7 @@ export const Navbar = ({ lang, setLang, theme, toggleTheme, content, onNavigate 
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="mobile-navigation"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}

@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 
-export const ConstellationBackground = ({ theme }) => {
+export const ConstellationBackground = ({ theme, palette }) => {
   const canvasRef = useRef(null);
+  const { starNodeRgb, starLineRgb } = palette;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -12,15 +13,16 @@ export const ConstellationBackground = ({ theme }) => {
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    let dpr = Math.min(window.devicePixelRatio || 1, isCoarsePointer ? 1 : 1.35);
 
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      dpr = Math.min(window.devicePixelRatio || 1, isCoarsePointer ? 1 : 1.35);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
@@ -31,14 +33,16 @@ export const ConstellationBackground = ({ theme }) => {
     resize();
 
     const isDark = theme === 'dark';
-    const nodeColor = isDark ? '196, 184, 255' : '102, 82, 205';
-    const lineColor = isDark ? '139, 124, 255' : '101, 112, 205';
+    const nodeColor = starNodeRgb;
+    const lineColor = starLineRgb;
     const nodeAlphaScale = isDark ? 0.42 : 0.28;
     const lineAlphaScale = isDark ? 0.16 : 0.1;
 
     // Lightweight particle count for buttery 60fps across screen sizes
     const area = width * height;
-    const count = Math.min(Math.max(Math.floor(area / 32000), 26), 56);
+    const count = isCoarsePointer
+      ? Math.min(Math.max(Math.floor(area / 48000), 14), 24)
+      : Math.min(Math.max(Math.floor(area / 32000), 26), 56);
     const maxDist = 140;
     const mouseDist = 165;
 
@@ -66,8 +70,10 @@ export const ConstellationBackground = ({ theme }) => {
     };
 
     window.addEventListener('resize', resize, { passive: true });
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    document.addEventListener('mouseleave', handleMouseLeave);
+    if (!isCoarsePointer) {
+      window.addEventListener('mousemove', handleMouseMove, { passive: true });
+      document.addEventListener('mouseleave', handleMouseLeave);
+    }
 
     let rafId = null;
     let isVisible = !document.hidden;
@@ -139,7 +145,7 @@ export const ConstellationBackground = ({ theme }) => {
           }
         }
 
-        // Draw a soft violet signal node
+        // Draw a soft, theme-colored signal node
         const twinkle = 0.78 + Math.sin(n.pulse) * 0.22;
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
@@ -169,10 +175,12 @@ export const ConstellationBackground = ({ theme }) => {
       if (rafId !== null) cancelAnimationFrame(rafId);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('resize', resize);
-      window.removeEventListener('mousemove', handleMouseMove);
-      document.removeEventListener('mouseleave', handleMouseLeave);
+      if (!isCoarsePointer) {
+        window.removeEventListener('mousemove', handleMouseMove);
+        document.removeEventListener('mouseleave', handleMouseLeave);
+      }
     };
-  }, [theme]);
+  }, [theme, starNodeRgb, starLineRgb]);
 
   return (
     <canvas

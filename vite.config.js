@@ -9,4 +9,13 @@ export default defineConfig({
     tailwindcss(),
   ],
   base: './',
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [{ test: /node_modules/, name: 'vendor' }],
+        },
+      },
+    },
+  },
 })

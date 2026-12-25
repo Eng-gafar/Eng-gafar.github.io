@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
+import { portfolioConfig } from '../data/portfolioConfig';
 import { VIEWPORT_CONFIG, fadeUpVariant } from '../lib/motion';
 
 const SocialIcons = {
@@ -83,7 +84,7 @@ export const Footer = ({ content, lang, onNavigate }) => {
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-gold-base/40 bg-gold-base/10 text-[var(--gold-accent)] font-bold text-lg">
-                J
+                {portfolioConfig.brand.initials}
               </span>
               <div>
                 <p className="text-lg font-bold text-[var(--text-primary)] leading-tight">

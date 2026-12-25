@@ -60,7 +60,7 @@ export const JourneySignal = ({ content, onNavigate }) => {
           <path
             d="M16 0 C3 66 29 132 16 200 S29 332 16 400 S3 532 16 600"
             fill="none"
-            stroke="rgba(151,164,204,.22)"
+            stroke="var(--border-subtle)"
             strokeWidth="1.4"
             vectorEffect="non-scaling-stroke"
           />
@@ -76,9 +76,9 @@ export const JourneySignal = ({ content, onNavigate }) => {
           />
           <defs>
             <linearGradient id="journey-signal-gradient" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0%" stopColor="#b6a4ff" />
-              <stop offset="54%" stopColor="#8b7cff" />
-              <stop offset="100%" stopColor="#8ce8ef" />
+              <stop offset="0%" stopColor="var(--gold-highlight)" />
+              <stop offset="54%" stopColor="var(--gold-accent)" />
+              <stop offset="100%" stopColor="var(--gold-highlight)" />
             </linearGradient>
           </defs>
         </svg>
@@ -94,12 +94,12 @@ export const JourneySignal = ({ content, onNavigate }) => {
                   aria-label={labelFor(chapter)}
                   aria-current={active ? 'step' : undefined}
                   title={labelFor(chapter)}
-                  className="journey-node group relative grid h-7 w-7 place-items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
+                  className="journey-node group relative grid h-7 w-7 place-items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold-highlight)]"
                 >
-                  <span className={`absolute inset-1.5 rounded-full border transition-all duration-300 ${active ? 'scale-125 border-violet-200 bg-violet-300/25 shadow-[0_0_18px_rgba(139,124,255,.65)]' : 'border-white/20 bg-[var(--bg-base)] group-hover:border-cyan-200/70'}`} />
-                  <span className={`relative h-1.5 w-1.5 rounded-full transition-all duration-300 ${active ? 'scale-125 bg-cyan-100' : 'bg-violet-200/55 group-hover:bg-cyan-100'}`} />
+                  <span className={`absolute inset-1.5 rounded-full border transition-all duration-300 ${active ? 'scale-125 border-[var(--gold-highlight)] bg-[var(--gold-accent)]/25' : 'border-[var(--border-subtle)] bg-[var(--bg-base)] group-hover:border-[var(--gold-highlight)]'}`} />
+                  <span className={`relative h-1.5 w-1.5 rounded-full transition-all duration-300 ${active ? 'scale-125 bg-[var(--gold-highlight)]' : 'bg-[var(--text-muted)] group-hover:bg-[var(--gold-highlight)]'}`} />
                   <span className="journey-tooltip pointer-events-none absolute start-8 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 px-3 py-1.5 text-[11px] font-semibold text-[var(--text-primary)] opacity-0 shadow-xl backdrop-blur-md transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-100 group-focus-visible:translate-x-1 group-focus-visible:opacity-100">
-                    <span className="me-2 font-mono text-violet-300" dir="ltr">0{index + 1}</span>
+                    <span className="me-2 font-mono text-[var(--gold-highlight)]" dir="ltr">0{index + 1}</span>
                     {labelFor(chapter)}
                   </span>
                 </button>

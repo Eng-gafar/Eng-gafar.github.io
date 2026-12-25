@@ -84,7 +84,7 @@ export const Projects = ({ content, lang, onSelectProject }) => {
               role="button"
               tabIndex={0}
               aria-label={project.title[lang]}
-              className="project-reveal group cursor-pointer rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
+              className="project-reveal group cursor-pointer rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--gold-highlight)]"
             >
               <div
                 onPointerMove={handleProjectTilt}
@@ -112,7 +112,7 @@ export const Projects = ({ content, lang, onSelectProject }) => {
                 </div>
 
                 {/* Hover Action Pill */}
-                <div className="absolute bottom-4 end-4 flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-violet-400 to-cyan-300 text-[#080b17] text-xs font-bold shadow-[0_10px_28px_-12px_rgba(121,101,255,.85)] opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-350">
+                <div className="absolute bottom-4 end-4 flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[var(--gold-accent)] to-[var(--gold-highlight)] text-[var(--bg-surface)] text-xs font-bold opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-350">
                   <span>{content.projects.viewProject}</span>
                   <ArrowIcon size={14} />
                 </div>

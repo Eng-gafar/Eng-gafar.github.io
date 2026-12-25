@@ -1,16 +1,26 @@
-# React + Vite
+# Portfolio template
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A bilingual (Arabic/English, RTL/LTR) React + Vite portfolio with dark and light themes, reduced-motion support, a canvas constellation, and GitHub Pages deployment.
 
-Currently, two official plugins are available:
+## Personalize it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. **Identity and portrait:** edit `src/data/portfolioConfig.js`. Change `brand.initials`, the portrait URL/path, and the Arabic/English image descriptions. Replace `public/jaafar-portrait.jpg` with your own image (or point the config at another file under `public/`). The CSS `object-fit: cover` crop can be adjusted in `src/components/Hero.jsx` with `object-position`.
+2. **Colors:** change the values under `portfolioConfig.themes.light` and `.dark` in the same file. These control the page backgrounds, surfaces, borders, text, accent, glow and constellation star/line colors; the theme switch remains available. The shipped palette uses warm ivory with muted bronze in light mode and neutral near-black with restrained champagne gold in dark mode.
+3. **Copy, services, skills and contact:** edit the `ar` and `en` objects in `src/data/portfolioData.js`. Keep both language objects structurally aligned. Update `socials` and `contactInfo` there too.
+4. **Projects and stack:** duplicate an entry in `projectsList` in `src/data/portfolioData.js`; provide both Arabic and English strings, a category, image, tags and optional live/repository URLs. Replace the sample project content before using the template publicly.
+5. **Motion and sections:** adjust shared motion presets in `src/lib/motion.js`; page sections are components in `src/components/`. The constellation's density is in `src/components/ConstellationBackground.jsx`; its colors are set with the theme tokens in `src/data/portfolioConfig.js`.
 
-## React Compiler
+The contact form uses a `mailto:` draft because this static GitHub Pages site has no server-side form endpoint. It does not claim to deliver messages to a database. For production form delivery, connect a trusted form service/backend and configure its endpoint; do not put private API keys in this client-side repository.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Local development and checks
 
-## Expanding the Oxlint configuration
+```sh
+npm install
+npm run dev
+npm run lint
+npm run build
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Publish
+
+Push to `main`; `.github/workflows/deploy.yml` builds the site and publishes `dist/` to GitHub Pages. Configure the repository's Pages source as **GitHub Actions**. The Vite base path is configured in `vite.config.js` for this repository; update it if publishing under a different project-repository URL.

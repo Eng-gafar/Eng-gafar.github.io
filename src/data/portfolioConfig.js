@@ -1,0 +1,48 @@
+// Team customization hub: update the portrait and palettes here; edit copy, links,
+// skills, and projects in portfolioData.js. Keep colors as valid CSS color values.
+export const portfolioConfig = {
+  brand: {
+    initials: 'JI',
+    portrait: '/jaafar-portrait.jpg',
+    portraitAlt: {
+      ar: 'جعفر غدير إدريس، مطور واجهات ومصمم تجارب مستخدم',
+      en: 'Jaafar Ghadeer Idris, frontend engineer and UI/UX designer',
+    },
+  },
+  themes: {
+    light: {
+      bgBase: '#f6f3eb',
+      bgSurface: '#fffcf4',
+      bgSurfaceAlt: '#eee8dc',
+      bgGlass: 'rgba(255, 252, 244, .86)',
+      borderSubtle: 'rgba(54, 45, 30, .12)',
+      borderStrong: 'rgba(126, 96, 48, .34)',
+      textPrimary: '#24221d',
+      textSecondary: '#59554a',
+      textMuted: '#7d786c',
+      accent: '#765b32',
+      accentSoft: '#9b7d4e',
+      accentHighlight: '#d9c79f',
+      glowOpacity: '.08',
+      starNodeRgb: '125, 95, 48',
+      starLineRgb: '151, 119, 68',
+    },
+    dark: {
+      bgBase: '#050505',
+      bgSurface: '#10100e',
+      bgSurfaceAlt: '#0b0a08',
+      bgGlass: 'rgba(5, 5, 4, .86)',
+      borderSubtle: 'rgba(229, 214, 178, .12)',
+      borderStrong: 'rgba(196, 165, 106, .42)',
+      textPrimary: '#f2eee3',
+      textSecondary: '#c4beaf',
+      textMuted: '#8e887b',
+      accent: '#c5a568',
+      accentSoft: '#e0c995',
+      accentHighlight: '#b18b4e',
+      glowOpacity: '.13',
+      starNodeRgb: '229, 207, 154',
+      starLineRgb: '194, 160, 96',
+    },
+  },
+};

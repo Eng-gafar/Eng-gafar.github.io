@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { MotionConfig } from 'framer-motion';
 import Lenis from 'lenis';
 import { portfolioData } from './data/portfolioData';
+import { portfolioConfig } from './data/portfolioConfig';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
@@ -24,7 +25,7 @@ function App() {
 
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('jgi-theme') || 'dark';
+      return localStorage.getItem('jgi-theme') === 'light' ? 'light' : 'dark';
     } catch {
       return 'dark';
     }
@@ -33,6 +34,23 @@ function App() {
   const [selectedProject, setSelectedProject] = useState(null);
   const lenisRef = useRef(null);
   const content = portfolioData[lang];
+  const palette = portfolioConfig.themes[theme];
+  const themeStyle = {
+    '--bg-base': palette.bgBase,
+    '--bg-surface': palette.bgSurface,
+    '--bg-surface-alt': palette.bgSurfaceAlt,
+    '--bg-glass': palette.bgGlass,
+    '--border-subtle': palette.borderSubtle,
+    '--border-strong': palette.borderStrong,
+    '--text-primary': palette.textPrimary,
+    '--text-secondary': palette.textSecondary,
+    '--text-muted': palette.textMuted,
+    '--gold-accent': palette.accent,
+    '--gold-highlight': palette.accentSoft,
+    '--glow-opacity': palette.glowOpacity,
+    '--color-gold-base': palette.accent,
+    '--color-gold-soft': palette.accentSoft,
+  };
 
   // Sync HTML language, direction, and fonts
   useEffect(() => {
@@ -56,7 +74,7 @@ function App() {
     }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#16181d' : '#f6f4ef');
+      metaTheme.setAttribute('content', portfolioConfig.themes[theme].bgBase);
     }
     try {
       localStorage.setItem('jgi-theme', theme);
@@ -68,10 +86,11 @@ function App() {
   // Weighted Lenis smooth scrolling with clean teardown
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 0.9,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.5,
+      smoothTouch: false,
+      touchMultiplier: 1,
     });
     lenisRef.current = lenis;
 
@@ -105,7 +124,7 @@ function App() {
     if (lenisRef.current) {
       lenisRef.current.scrollTo(target === '#top' ? 0 : target, {
         offset: target === '#top' ? 0 : -40,
-        duration: 1.25,
+        duration: window.matchMedia('(pointer: coarse)').matches ? 0.55 : 1,
       });
       return;
     }
@@ -123,10 +142,11 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div
+        style={themeStyle}
         className="relative min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] selection:bg-gold-base/30"
         dir={lang === 'ar' ? 'rtl' : 'ltr'}
       >
-        <ConstellationBackground theme={theme} />
+        <ConstellationBackground theme={theme} palette={palette} />
         <JourneySignal content={content} onNavigate={handleNavigate} />
 
         <div className="relative z-10">

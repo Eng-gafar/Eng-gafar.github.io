@@ -1,18 +1,42 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ExternalLink, Code2, Sparkles, CheckCircle2 } from 'lucide-react';
 import { EASE_LUXURY } from '../utils/motion';
 
 export const ProjectModal = ({ project, isOpen, onClose, lang, content }) => {
   const modalCopy = content.projects.modal;
+  const closeButtonRef = useRef(null);
+  const openerRef = useRef(null);
 
   useEffect(() => {
     if (!isOpen) return;
+    const dialog = document.querySelector('[role="dialog"]');
+    openerRef.current = document.activeElement;
+    closeButtonRef.current?.focus();
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        onClose();
+        return;
+      }
+      if (e.key !== 'Tab' || !dialog) return;
+      const focusable = dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      if (openerRef.current instanceof HTMLElement) openerRef.current.focus();
+      openerRef.current = null;
+    };
   }, [isOpen, onClose]);
 
   return (
@@ -22,7 +46,8 @@ export const ProjectModal = ({ project, isOpen, onClose, lang, content }) => {
           className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 md:p-10"
           role="dialog"
           aria-modal="true"
-          aria-label={project.title[lang]}
+          aria-labelledby="project-modal-title"
+          aria-describedby="project-modal-description"
         >
           {/* Backdrop */}
           <motion.div
@@ -48,6 +73,7 @@ export const ProjectModal = ({ project, isOpen, onClose, lang, content }) => {
               type="button"
               onClick={onClose}
               aria-label={modalCopy.close}
+              ref={closeButtonRef}
               className="absolute top-4 end-4 z-20 h-10 w-10 rounded-full bg-charcoal-base/80 hover:bg-gold-base text-white hover:text-charcoal-base border border-white/15 flex items-center justify-center backdrop-blur-md transition-all duration-300 cursor-pointer"
             >
               <X size={20} />
@@ -66,7 +92,7 @@ export const ProjectModal = ({ project, isOpen, onClose, lang, content }) => {
                   <Sparkles size={12} />
                   {content.projects.categories[project.category]}
                 </span>
-                <h3 className="text-2xl sm:text-4xl font-bold text-white drop-shadow-sm">
+                <h3 id="project-modal-title" className="text-2xl sm:text-4xl font-bold text-white drop-shadow-sm">
                   {project.title[lang]}
                 </h3>
               </div>
@@ -102,7 +128,7 @@ export const ProjectModal = ({ project, isOpen, onClose, lang, content }) => {
                 </div>
               </div>
 
-              <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
+              <p id="project-modal-description" className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
                 {project.desc[lang]}
               </p>
 

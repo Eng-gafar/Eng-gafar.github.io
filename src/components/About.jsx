@@ -35,26 +35,6 @@ const handleCardSpotlight = (e) => {
   e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
 };
 
-const handleSkillTilt = (e) => {
-  if (e.pointerType === 'touch' || window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;
-  const card = e.currentTarget;
-  const rect = card.getBoundingClientRect();
-  const x = (e.clientX - rect.left) / rect.width;
-  const y = (e.clientY - rect.top) / rect.height;
-  card.dataset.tilting = 'true';
-  card.style.setProperty('--tilt-x', `${(0.5 - y) * 14}deg`);
-  card.style.setProperty('--tilt-y', `${(x - 0.5) * 22}deg`);
-  card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-  card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-};
-
-const resetSkillTilt = (e) => {
-  const card = e.currentTarget;
-  card.dataset.tilting = 'false';
-  card.style.setProperty('--tilt-x', '0deg');
-  card.style.setProperty('--tilt-y', '0deg');
-};
-
 export const About = ({ content, lang }) => {
   return (
     <section
@@ -252,7 +232,7 @@ export const About = ({ content, lang }) => {
               initial="hidden"
               whileInView="visible"
               viewport={VIEWPORT_CONFIG}
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+              className="flex flex-wrap items-center gap-3 sm:gap-4"
             >
               {content.about.stack.map((tech) => {
                 const meta = SKILL_META[tech];
@@ -261,35 +241,27 @@ export const About = ({ content, lang }) => {
                   <motion.div
                     key={tech}
                     variants={staggerItem}
-                    className="h-full"
+                    className="flex"
                   >
                     <div
-                      onPointerMove={handleSkillTilt}
-                      onPointerLeave={resetSkillTilt}
-                      style={{ '--skill-rgb': meta?.rgb || '212, 175, 55' }}
-                      className="skill-card h-full rounded-3xl p-5 sm:p-6 flex items-center gap-4 group cursor-default"
+                      title={meta?.category ? `${tech} · ${meta.category[lang]}` : tech}
+                      aria-label={meta?.category ? `${tech}, ${meta.category[lang]}` : tech}
+                      className="skill-card group grid h-[4.5rem] w-[4.5rem] place-content-center justify-items-center gap-1 rounded-full p-1.5 text-center cursor-default transition-transform duration-200 hover:scale-105"
                     >
                       <div
-                        className="skill-icon relative z-10 h-16 w-16 shrink-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-base)]/85 flex items-center justify-center transition-transform duration-300 group-hover:scale-105"
-                        style={{
-                          boxShadow: `inset 0 0 24px -10px rgba(${meta?.rgb || '212, 175, 55'}, 0.32)`,
-                        }}
+                        aria-hidden="true"
+                        className="skill-icon relative z-10 flex h-6 w-6 items-center justify-center text-[var(--gold-highlight)] transition-transform duration-200 group-hover:scale-110"
                       >
-                        {TechIcon && <TechIcon className="w-10 h-10" />}
+                        {TechIcon && <TechIcon className="h-5 w-5" />}
                       </div>
 
                       <div className="skill-copy relative z-10 min-w-0">
                         <h4
                           dir="ltr"
-                          className="text-lg font-bold text-[var(--text-primary)] leading-tight text-start"
+                          className="whitespace-nowrap text-[9px] font-bold leading-tight text-[var(--text-primary)]"
                         >
                           {tech}
                         </h4>
-                        {meta?.category && (
-                          <span className="inline-block mt-1.5 text-xs font-medium text-[var(--text-muted)] tracking-wide">
-                            {meta.category[lang]}
-                          </span>
-                        )}
                       </div>
                     </div>
                   </motion.div>

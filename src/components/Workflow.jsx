@@ -1,20 +1,16 @@
 import { useRef, useState } from 'react';
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
+import { motion, useReducedMotion, useScroll } from 'framer-motion';
 import { Compass, PenTool, Terminal, Rocket, Check, Layers, MousePointer2, Sparkles } from 'lucide-react';
 
 const stepIcons = [Compass, PenTool, Terminal, Rocket];
 
 const Scene = ({ step, index, reduceMotion }) => {
-  const enter = reduceMotion ? { duration: 0.01 } : { duration: 0.38, ease: [0.22, 1, 0.36, 1] };
-
   return (
-    <AnimatePresence mode="wait" initial={false}>
       <motion.div
         key={index}
-        initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.985, filter: 'blur(3px)' }}
-        animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-        exit={{ opacity: 0, y: -8, scale: 0.99, filter: 'blur(2px)' }}
-        transition={enter}
+        initial={reduceMotion ? false : { opacity: 0.8, y: 5 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: reduceMotion ? 0.01 : 0.16, ease: 'easeOut' }}
         className="relative w-full max-w-xl"
         aria-live="polite"
       >
@@ -106,7 +102,6 @@ const Scene = ({ step, index, reduceMotion }) => {
           </div>
         </div>
       </motion.div>
-    </AnimatePresence>
   );
 };
 
@@ -116,13 +111,6 @@ export const Workflow = ({ content }) => {
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end end'] });
 
-  useMotionValueEvent(scrollYProgress, 'change', (progress) => {
-    if (typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches) {
-      const nextIndex = Math.min(3, Math.floor(progress * 4));
-      setActiveIndex((current) => current === nextIndex ? current : nextIndex);
-    }
-  });
-
   const steps = content.workflow.steps;
   const activeStep = steps[activeIndex] || steps[0];
   const handleStepSelect = (index) => setActiveIndex(index);
@@ -131,10 +119,10 @@ export const Workflow = ({ content }) => {
     <section
       ref={sectionRef}
       id="workflow"
-      className="relative bg-[var(--bg-surface-alt)] lg:min-h-[230svh]"
+      className="relative bg-[var(--bg-surface-alt)]"
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--gold-accent)]/30 to-transparent" />
-      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:sticky lg:top-16 lg:flex lg:min-h-[calc(100svh-4rem)] lg:flex-col lg:justify-center lg:py-8">
+      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
         <div className="mb-9 max-w-3xl lg:mb-10">
           <div className="mb-4 inline-flex items-center gap-2 text-xs font-bold text-[var(--gold-accent)]">
             <span className="h-px w-8 bg-[var(--gold-accent)]/70" />

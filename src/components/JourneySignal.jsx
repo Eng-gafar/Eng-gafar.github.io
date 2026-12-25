@@ -47,7 +47,7 @@ export const JourneySignal = ({ content, onNavigate }) => {
 
   return (
     <aside
-      className="journey-rail fixed start-3 xl:start-6 top-1/2 z-0 hidden -translate-y-1/2 xl:block"
+      className="journey-rail fixed start-3 xl:start-6 top-1/2 z-40 hidden -translate-y-1/2 xl:block"
       aria-label={content.hero.scrollHint}
     >
       <div className="relative flex h-[min(48vh,390px)] min-h-[270px] w-12 items-stretch justify-center">

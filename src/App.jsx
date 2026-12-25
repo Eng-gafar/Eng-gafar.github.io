@@ -149,7 +149,7 @@ function App() {
         <ConstellationBackground theme={theme} palette={palette} />
         <JourneySignal content={content} onNavigate={handleNavigate} />
 
-        <div className="relative z-10">
+        <div className="relative z-10 xl:ps-20">
           <Navbar
             lang={lang}
             setLang={setLang}

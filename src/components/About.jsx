@@ -35,6 +35,26 @@ const handleCardSpotlight = (e) => {
   e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
 };
 
+const handleSkillTilt = (e) => {
+  if (e.pointerType === 'touch' || window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;
+  const card = e.currentTarget;
+  const rect = card.getBoundingClientRect();
+  const x = (e.clientX - rect.left) / rect.width;
+  const y = (e.clientY - rect.top) / rect.height;
+  card.dataset.tilting = 'true';
+  card.style.setProperty('--tilt-x', `${(0.5 - y) * 14}deg`);
+  card.style.setProperty('--tilt-y', `${(x - 0.5) * 22}deg`);
+  card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+  card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+};
+
+const resetSkillTilt = (e) => {
+  const card = e.currentTarget;
+  card.dataset.tilting = 'false';
+  card.style.setProperty('--tilt-x', '0deg');
+  card.style.setProperty('--tilt-y', '0deg');
+};
+
 export const About = ({ content, lang }) => {
   return (
     <section

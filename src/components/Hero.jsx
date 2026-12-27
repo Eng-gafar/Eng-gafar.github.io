@@ -155,7 +155,7 @@ export const Hero = ({ content, lang }) => {
         <div className="hero-layer hero-copy-entry">
           <div className="hero-copy-motion" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
             <p className="hero-greeting">{content.hero.greeting}</p>
-            <h1>{content.hero.name}</h1>
+            <h1 className="gold-text-gradient">{content.hero.name}</h1>
             <p className="hero-title">{content.hero.title}</p>
             <p className="hero-description">{content.hero.subtitle}</p>
           </div>

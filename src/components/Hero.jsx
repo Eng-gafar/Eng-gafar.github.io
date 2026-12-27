@@ -48,7 +48,8 @@ export const Hero = ({ content, lang }) => {
 
       const p = currentProgress;
       const portalProgress = clamp(p / 0.9);
-      const portraitProgress = fadeBetween(p, 0.3, 0.76);
+      const portraitLiftProgress = smoothBetween(p, 0.12, 0.44);
+      const portraitFadeProgress = fadeBetween(p, 0.44, 0.76);
       const fogProgress = fadeBetween(p, 0, 0.88);
       const typeProgress = fadeBetween(p, 0, 0.4);
       const cueProgress = fadeBetween(p, 0, 0.16);
@@ -64,8 +65,8 @@ export const Hero = ({ content, lang }) => {
         portal.style.opacity = String(1 - fadeBetween(p, 0.62, 0.96));
       }
       if (portrait) {
-        portrait.style.transform = `translate3d(0, ${-24 * portraitProgress}px, 0) scale(${1 - 0.11 * portraitProgress})`;
-        portrait.style.opacity = String(1 - portraitProgress);
+        portrait.style.transform = `translate3d(0, ${-108 * portraitLiftProgress}px, 0) scale(${1 - 0.11 * portraitFadeProgress})`;
+        portrait.style.opacity = String(1 - portraitFadeProgress);
       }
       if (fog) {
         fog.style.transform = `translate3d(0, ${58 * fogProgress}px, 0) scale(${1 + 0.12 * fogProgress})`;

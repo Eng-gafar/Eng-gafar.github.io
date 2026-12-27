@@ -28,16 +28,21 @@ export const Hero = ({ content, lang }) => {
     const about = document.getElementById('about');
     let currentProgress = 0;
     let targetProgress = 0;
+    let stageStart = 0;
+    let travel = 1;
     let frame = 0;
 
-    const readProgress = () => {
+    const measureStage = () => {
       const rect = stage.getBoundingClientRect();
-      const travel = Math.max(1, stage.offsetHeight - window.innerHeight);
-      targetProgress = clamp(-rect.top / travel);
+      stageStart = rect.top + window.scrollY;
+      travel = Math.max(1, stage.offsetHeight - window.innerHeight);
+    };
+
+    const updateProgress = () => {
+      targetProgress = clamp((window.scrollY - stageStart) / travel);
     };
 
     const paint = () => {
-      readProgress();
       currentProgress += (targetProgress - currentProgress) * 0.11;
       if (Math.abs(targetProgress - currentProgress) < 0.0005) currentProgress = targetProgress;
 
@@ -79,7 +84,6 @@ export const Hero = ({ content, lang }) => {
         cue.style.opacity = String(1 - cueProgress);
       }
       if (about) {
-        about.dataset.heroTransition = 'true';
         about.style.setProperty('--hero-about-reveal', String(aboutProgress));
         about.style.transform = `translate3d(0, ${44 * (1 - aboutProgress)}px, 0) scale(${0.985 + 0.015 * aboutProgress})`;
         about.style.opacity = String(aboutProgress);
@@ -96,13 +100,27 @@ export const Hero = ({ content, lang }) => {
       if (!frame) frame = window.requestAnimationFrame(paint);
     };
 
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule, { passive: true });
+    const handleScroll = () => {
+      updateProgress();
+      schedule();
+    };
+
+    const handleResize = () => {
+      measureStage();
+      updateProgress();
+      schedule();
+    };
+
+    measureStage();
+    updateProgress();
+    if (about) about.dataset.heroTransition = 'true';
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleResize, { passive: true });
     schedule();
 
     return () => {
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleResize);
       if (frame) window.cancelAnimationFrame(frame);
       if (about) {
         delete about.dataset.heroTransition;

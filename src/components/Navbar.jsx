@@ -6,7 +6,6 @@ import { EASE_LUXURY } from '../lib/motion';
 import { portfolioConfig } from '../data/portfolioConfig';
 
 export const Navbar = ({ lang, setLang, theme, toggleTheme, content, onNavigate }) => {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [hoveredKey, setHoveredKey] = useState(null);
   const [activeKey, setActiveKey] = useState('about');
@@ -24,20 +23,21 @@ export const Navbar = ({ lang, setLang, theme, toggleTheme, content, onNavigate 
   );
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 24);
-      const scrollMarker = window.scrollY + window.innerHeight * 0.35;
-      for (let i = navItems.length - 1; i >= 0; i--) {
-        const el = document.querySelector(navItems[i].href);
-        if (el && el.offsetTop <= scrollMarker) {
-          setActiveKey(navItems[i].key);
-          break;
-        }
-      }
-    };
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    if (!('IntersectionObserver' in window)) return undefined;
+    const sections = navItems
+      .map((item) => ({ item, element: document.querySelector(item.href) }))
+      .filter(({ element }) => element);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActiveKey(visible.target.id);
+      },
+      { rootMargin: '-28% 0px -58% 0px', threshold: [0, 0.1, 0.25, 0.5] }
+    );
+    sections.forEach(({ element }) => observer.observe(element));
+    return () => observer.disconnect();
   }, [navItems]);
 
   const handleLinkClick = (e, item) => {
@@ -54,10 +54,7 @@ export const Navbar = ({ lang, setLang, theme, toggleTheme, content, onNavigate 
       initial={{ y: -24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.7, ease: EASE_LUXURY }}
-      className={cn(
-        'fixed top-0 inset-x-0 z-50 transition-all duration-500',
-        scrolled ? 'glass-nav py-3 shadow-lg shadow-black/15' : 'py-5 bg-transparent'
-      )}
+      className="glass-nav fixed inset-x-0 top-0 z-50 py-3 shadow-lg shadow-black/15"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between gap-4">
         {/* Compact mark: the hero already introduces the portfolio owner. */}
@@ -75,12 +72,7 @@ export const Navbar = ({ lang, setLang, theme, toggleTheme, content, onNavigate 
         {/* Center Navigation Pill (5 links + smooth golden layoutId border) */}
         <nav
           onMouseLeave={() => setHoveredKey(null)}
-          className={cn(
-            'hidden lg:flex items-center gap-1 rounded-full px-2.5 py-2 border transition-all duration-300',
-            scrolled
-              ? 'border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 shadow-lg shadow-black/10'
-              : 'border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-md'
-          )}
+          className="hidden items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 px-2.5 py-2 shadow-lg shadow-black/10 transition-all duration-300 lg:flex"
         >
           {navItems.map((item) => {
             const isHighlighted = indicatorKey === item.key;

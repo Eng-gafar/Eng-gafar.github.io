@@ -122,18 +122,15 @@ body { background-image: radial-gradient(ellipse at 78% 8%, color-mix(in srgb, v
 .hero-fog-mid { background: radial-gradient(ellipse 34% 38% at 38% 82%, color-mix(in srgb, #fff 9%, transparent) 0%, transparent 76%), radial-gradient(ellipse 32% 36% at 68% 84%, color-mix(in srgb, var(--gold-highlight) 7%, transparent) 0%, transparent 74%); }
 .hero-fog-front { background: radial-gradient(ellipse 58% 58% at 50% 116%, color-mix(in srgb, var(--bg-base) 22%, transparent) 0%, transparent 100%); }
 .hero-copy-entry { z-index: 6; display: flex; justify-content: center; animation: hero-copy-in 1220ms cubic-bezier(.22,1,.36,1) 380ms both; }
+.hero-chapter-two-entry { z-index: 6; display: flex; justify-content: center; }
 .hero-copy-motion { position: absolute; top: clamp(102px, 15vh, 154px); width: min(84vw, 680px); text-align: center; will-change: transform, opacity; }
+.hero-chapter-two-motion { position: absolute; bottom: clamp(76px, 16vh, 168px); width: min(84vw, 680px); text-align: center; opacity: 0; will-change: transform, opacity; }
 .hero-greeting { margin: 0 0 .45rem; color: var(--text-muted); font-size: .875rem; font-weight: 500; letter-spacing: .06em; }
 .hero-copy-motion h1 { width: fit-content; max-width: 100%; margin: 0 auto; padding: .1em .36em .18em; border: 1px solid color-mix(in srgb, var(--gold-highlight) 38%, transparent); border-radius: 999px; background: linear-gradient(180deg, rgba(5,5,5,.97), rgba(5,5,5,.9)); background-clip: border-box; -webkit-background-clip: border-box; box-shadow: 0 0 20px -13px var(--gold-highlight); color: #fffdf6; -webkit-text-fill-color: #fffdf6; text-shadow: 0 0 16px color-mix(in srgb, var(--gold-highlight) 28%, transparent); font-size: 2.25rem; font-weight: 800; line-height: 1.2; letter-spacing: -.025em; text-wrap: balance; }
 .hero-title { margin: .5rem 0 0; color: var(--text-primary); font-size: 1.25rem; font-weight: 600; }
+.hero-chapter-two-motion .hero-title { margin-top: 0; will-change: transform; }
 .hero-description { max-width: 42rem; margin: .55rem auto 0; color: var(--text-secondary); font-size: 1rem; line-height: 1.7; text-wrap: balance; }
-@media (prefers-reduced-motion: no-preference) {
-  .hero-copy-motion > * { animation: hero-copy-line-in 640ms cubic-bezier(.22,1,.36,1) both; }
-  .hero-copy-motion > :nth-child(1) { animation-delay: 420ms; }
-  .hero-copy-motion > :nth-child(2) { animation-delay: 510ms; }
-  .hero-copy-motion > :nth-child(3) { animation-delay: 600ms; }
-  .hero-copy-motion > :nth-child(4) { animation-delay: 690ms; }
-}
+.hero-chapter-two-motion .hero-description { will-change: transform; }
 @media (min-width: 640px) {
   .hero-greeting { font-size: 1rem; }
   .hero-copy-motion h1 { font-size: 3rem; }
@@ -146,14 +143,13 @@ body { background-image: radial-gradient(ellipse at 78% 8%, color-mix(in srgb, v
 .hero-cue-entry { z-index: 6; display: flex; align-items: flex-end; justify-content: center; padding-bottom: clamp(22px, 4vh, 42px); animation: hero-cue-in 1000ms cubic-bezier(.22,1,.36,1) 380ms both; }
 .hero-scroll-cue-motion { display: flex; height: 32px; justify-content: center; will-change: transform, opacity; }
 .hero-scroll-line { display: block; width: 1px; height: 100%; background: linear-gradient(to bottom, color-mix(in srgb, var(--gold-accent) 75%, transparent), color-mix(in srgb, var(--gold-accent) 24%, transparent), transparent); }
-.hero-portrait-entry, .hero-copy-entry, .hero-cue-entry, .hero-backlight-entry, .hero-portal-entry, .hero-fog-entry { pointer-events: none; }
+.hero-portrait-entry, .hero-copy-entry, .hero-chapter-two-entry, .hero-cue-entry, .hero-backlight-entry, .hero-portal-entry, .hero-fog-entry { pointer-events: none; }
 
 @keyframes hero-backlight-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes hero-portal-in { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
 @keyframes hero-portrait-in { from { opacity: 0; transform: translate3d(0, 26px, 0) scale(.98); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
 @keyframes hero-fog-in { from { opacity: 0; transform: translate3d(0, 40px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
 @keyframes hero-copy-in { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
-@keyframes hero-copy-line-in { from { opacity: 0; transform: translate3d(0, 9px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
 @keyframes hero-cue-in { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
 @keyframes hero-fog-breathe { from { transform: translate3d(-.45%, 0, 0); } to { transform: translate3d(.45%, 0, 0); } }
 @keyframes float-soft { 0%, 100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-7px,0); } }
@@ -175,6 +171,7 @@ body { background-image: radial-gradient(ellipse at 78% 8%, color-mix(in srgb, v
   .hero-portrait-motion { height: min(68vh, 560px); bottom: clamp(24px, 5vh, 42px); }
   .hero-portrait-image { -webkit-mask-image: none; mask-image: none; }
   .hero-copy-motion { top: clamp(96px, 14vh, 126px); width: min(92vw, 640px); }
+  .hero-chapter-two-motion { bottom: clamp(76px, 14vh, 126px); width: min(92vw, 640px); }
   .hero-description { max-width: 42rem; }
   .hero-fog-entry { height: 34%; }
   .journey-rail { display: none; }
@@ -190,6 +187,6 @@ body { background-image: radial-gradient(ellipse at 78% 8%, color-mix(in srgb, v
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .hero-scroll-stage { height: auto; min-height: 100svh; }
   .hero-sticky-viewport { position: relative; height: 100svh; height: 100dvh; min-height: min(560px, 100svh); }
-  .hero-backlight-motion, .hero-portal-motion, .hero-portrait-motion, .hero-fog-motion, .hero-copy-motion, .hero-scroll-cue-motion { transform: none !important; opacity: 1 !important; }
+  .hero-backlight-motion, .hero-portal-motion, .hero-portrait-motion, .hero-fog-motion, .hero-copy-motion, .hero-chapter-two-motion, .hero-scroll-cue-motion { transform: none !important; opacity: 1 !important; }
   #about[data-hero-transition="true"] { transform: none !important; opacity: 1 !important; }
 }

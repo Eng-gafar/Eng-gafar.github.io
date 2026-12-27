@@ -24,6 +24,9 @@ export const Hero = ({ content, lang }) => {
     const fog = stage.querySelector('.hero-fog-motion');
     const fogPlanes = [...stage.querySelectorAll('.hero-fog-plane')];
     const copy = stage.querySelector('.hero-copy-motion');
+    const chapterTwo = stage.querySelector('.hero-chapter-two-motion');
+    const chapterTwoCaption = chapterTwo?.querySelector('.hero-title');
+    const chapterTwoSub = chapterTwo?.querySelector('.hero-description');
     const cue = stage.querySelector('.hero-scroll-cue-motion');
     const about = document.getElementById('about');
     let currentProgress = 0;
@@ -51,7 +54,11 @@ export const Hero = ({ content, lang }) => {
       const portraitLiftProgress = smoothBetween(p, 0.12, 0.44);
       const portraitFadeProgress = fadeBetween(p, 0.44, 0.76);
       const fogProgress = fadeBetween(p, 0, 0.88);
-      const typeProgress = fadeBetween(p, 0, 0.4);
+      const chapterOneOut = smoothBetween(p, 0.16, 0.34);
+      const chapterTwoIn = smoothBetween(p, 0.28, 0.44);
+      const chapterTwoOut = smoothBetween(p, 0.58, 0.72);
+      const captionIn = smoothBetween(p, 0.28, 0.42);
+      const subIn = smoothBetween(p, 0.30, 0.44);
       const cueProgress = fadeBetween(p, 0, 0.16);
       const aboutProgress = smoothBetween(p, 0.72, 0.98);
 
@@ -77,8 +84,18 @@ export const Hero = ({ content, lang }) => {
         plane.style.transform = `translate3d(${horizontalOffset * fogProgress}px, 0, 0)`;
       });
       if (copy) {
-        copy.style.transform = `translate3d(0, ${-76 * typeProgress}px, 0)`;
-        copy.style.opacity = String(1 - typeProgress);
+        copy.style.transform = `translate3d(0, ${-42 * chapterOneOut}px, 0)`;
+        copy.style.opacity = String(1 - chapterOneOut);
+      }
+      if (chapterTwo) {
+        chapterTwo.style.opacity = String(chapterTwoIn * (1 - chapterTwoOut));
+        chapterTwo.style.transform = `translate3d(0, ${(1 - chapterTwoIn) * 22 - chapterTwoOut * 28}px, 0)`;
+      }
+      if (chapterTwoCaption) {
+        chapterTwoCaption.style.transform = `translate3d(0, ${(1 - captionIn) * 8}px, 0)`;
+      }
+      if (chapterTwoSub) {
+        chapterTwoSub.style.transform = `translate3d(0, ${(1 - subIn) * 10}px, 0)`;
       }
       if (cue) {
         cue.style.transform = `translate3d(0, ${24 * cueProgress}px, 0)`;
@@ -123,6 +140,10 @@ export const Hero = ({ content, lang }) => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
       if (frame) window.cancelAnimationFrame(frame);
+      if (chapterTwo) {
+        chapterTwo.style.removeProperty('transform');
+        chapterTwo.style.removeProperty('opacity');
+      }
       if (about) {
         delete about.dataset.heroTransition;
         about.style.removeProperty('--hero-about-reveal');
@@ -175,6 +196,11 @@ export const Hero = ({ content, lang }) => {
           <div className="hero-copy-motion" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
             <p className="hero-greeting">{content.hero.greeting}</p>
             <h1 className="gold-text-gradient">{content.hero.name}</h1>
+          </div>
+        </div>
+
+        <div className="hero-layer hero-chapter-two-entry">
+          <div className="hero-chapter-two-motion" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
             <p className="hero-title">{content.hero.title}</p>
             <p className="hero-description">{content.hero.subtitle}</p>
           </div>

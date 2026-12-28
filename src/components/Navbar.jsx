@@ -72,7 +72,7 @@ export const Navbar = ({ lang, setLang, theme, toggleTheme, content, onNavigate 
         {/* Center Navigation Pill (5 links + smooth golden layoutId border) */}
         <nav
           onMouseLeave={() => setHoveredKey(null)}
-          className="hidden items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 px-2.5 py-2 shadow-lg shadow-black/10 transition-all duration-300 lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:flex"
+          className="navbar-links-center hidden items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 px-2.5 py-2 shadow-lg shadow-black/10 transition-all duration-300 lg:flex"
         >
           {navItems.map((item) => {
             const isHighlighted = indicatorKey === item.key;

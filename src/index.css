@@ -94,6 +94,7 @@ body { background-image: radial-gradient(ellipse at 78% 8%, color-mix(in srgb, v
 .surface-card:hover::before, .skill-card:hover::before { opacity: 1; }
 .surface-card:hover::after { left: 100%; }
 .glass-nav { background-color: var(--bg-glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid color-mix(in srgb, var(--gold-highlight) 28%, var(--border-subtle)); }
+@media (min-width: 64rem) { .navbar-links-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); } }
 .gold-text-gradient { background: linear-gradient(125deg, var(--gold-highlight) 0%, var(--gold-accent) 58%, #6d512a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .dark .gold-text-gradient { background: linear-gradient(125deg, #f0dcae 0%, var(--gold-accent) 55%, #987544 100%); -webkit-background-clip: text; background-clip: text; }
 .ambient-orb { background: radial-gradient(circle, color-mix(in srgb, var(--gold-accent) 100%, transparent) 0%, rgba(198, 164, 103, .045) 42%, transparent 70%); opacity: var(--glow-opacity); }

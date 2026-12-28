@@ -56,7 +56,7 @@ export const Navbar = ({ lang, setLang, theme, toggleTheme, content, onNavigate 
       transition={{ duration: 0.7, ease: EASE_LUXURY }}
       className="glass-nav fixed inset-x-0 top-0 z-50 py-3 shadow-lg shadow-black/15"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between gap-4">
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between gap-4">
         {/* Compact mark: the hero already introduces the portfolio owner. */}
         <a
           href="#top"
@@ -72,7 +72,7 @@ export const Navbar = ({ lang, setLang, theme, toggleTheme, content, onNavigate 
         {/* Center Navigation Pill (5 links + smooth golden layoutId border) */}
         <nav
           onMouseLeave={() => setHoveredKey(null)}
-          className="hidden items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 px-2.5 py-2 shadow-lg shadow-black/10 transition-all duration-300 lg:flex"
+          className="hidden items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 px-2.5 py-2 shadow-lg shadow-black/10 transition-all duration-300 lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:flex"
         >
           {navItems.map((item) => {
             const isHighlighted = indicatorKey === item.key;

@@ -11,13 +11,7 @@ import {
   Award,
 } from 'lucide-react';
 import { SKILL_META } from './SkillIcons';
-import {
-  VIEWPORT_CONFIG,
-  CARD_HOVER,
-  fadeUpVariant,
-  staggerContainer,
-  staggerItem,
-} from '../lib/motion';
+import { CARD_HOVER } from '../lib/motion';
 
 const capabilityIcons = [
   Palette,
@@ -70,11 +64,9 @@ export const About = ({ content, lang }) => {
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 space-y-20 sm:space-y-24">
         {/* About Intro + Philosophy & Visual Row */}
         <div>
-          <motion.div
-            variants={fadeUpVariant}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT_CONFIG}
+          <div
+            data-scroll-fade=""
+            data-scroll-distance="44"
             className="max-w-3xl mb-14"
           >
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[var(--gold-accent)] mb-4">
@@ -87,21 +79,17 @@ export const About = ({ content, lang }) => {
             <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
               {content.about.lead}
             </p>
-          </motion.div>
+          </div>
 
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT_CONFIG}
+          <div
             className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-5 sm:gap-6"
           >
             {/* Philosophy / Main Bio Card */}
+            <div data-scroll-fade="" data-scroll-distance="48" className="md:col-span-6 lg:col-span-7 flex">
             <motion.div
-              variants={staggerItem}
               whileHover={CARD_HOVER}
               onMouseMove={handleCardSpotlight}
-              className="surface-card rounded-3xl p-7 sm:p-9 md:col-span-6 lg:col-span-7 flex flex-col justify-between relative group"
+              className="surface-card rounded-3xl p-7 sm:p-9 w-full flex flex-col justify-between relative group"
             >
               <div
                 aria-hidden="true"
@@ -132,12 +120,13 @@ export const About = ({ content, lang }) => {
                 ))}
               </div>
             </motion.div>
+            </div>
 
             {/* Editorial Visual Card */}
+            <div data-scroll-fade="" data-scroll-distance="52" data-scroll-delay="2" className="md:col-span-6 lg:col-span-5 flex">
             <motion.div
-              variants={staggerItem}
               whileHover={CARD_HOVER}
-              className="surface-card rounded-3xl overflow-hidden md:col-span-6 lg:col-span-5 relative group min-h-[340px]"
+              className="surface-card rounded-3xl overflow-hidden w-full relative group min-h-[340px]"
             >
               <img
                 src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=1400&auto=format&fit=crop"
@@ -156,16 +145,15 @@ export const About = ({ content, lang }) => {
                 </p>
               </div>
             </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </div>
 
         {/* Standalone Services Section (#services) — No outer container box */}
         <div id="services" className="scroll-mt-28">
-          <motion.div
-            variants={fadeUpVariant}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT_CONFIG}
+          <div
+            data-scroll-fade=""
+            data-scroll-distance="42"
             className="flex flex-wrap items-end justify-between gap-4 mb-10"
           >
             <div>
@@ -180,21 +168,19 @@ export const About = ({ content, lang }) => {
             <span className="text-xs font-semibold text-[var(--gold-accent)] bg-gold-base/10 px-3.5 py-1.5 rounded-full border border-gold-base/25 tabular-nums">
               0{content.about.capabilities.length}
             </span>
-          </motion.div>
+          </div>
 
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT_CONFIG}
+          <div
             className="grid grid-cols-1 md:grid-cols-2 gap-6"
           >
             {content.about.capabilities.map((cap, idx) => {
               const Icon = capabilityIcons[idx] || Sparkles;
               return (
-                <motion.article
+                <article
                   key={idx}
-                  variants={staggerItem}
+                  data-scroll-fade=""
+                  data-scroll-distance="44"
+                  data-scroll-delay={String(idx % 2)}
                   className="h-full"
                 >
                   <div
@@ -214,20 +200,18 @@ export const About = ({ content, lang }) => {
                       </p>
                     </div>
                   </div>
-                </motion.article>
+                </article>
               );
             })}
-          </motion.div>
+          </div>
         </div>
 
         {/* Standalone Skills / Technologies (#skills) — No outer container box */}
         <div id="skills" className="scroll-mt-28 space-y-10">
           <div>
-            <motion.div
-              variants={fadeUpVariant}
-              initial="hidden"
-              whileInView="visible"
-              viewport={VIEWPORT_CONFIG}
+            <div
+              data-scroll-fade=""
+              data-scroll-distance="42"
               className="flex flex-wrap items-end justify-between gap-4 mb-8"
             >
               <div>
@@ -245,22 +229,19 @@ export const About = ({ content, lang }) => {
               <span className="text-xs font-semibold text-[var(--gold-accent)] bg-gold-base/10 px-3.5 py-1.5 rounded-full border border-gold-base/25 tabular-nums">
                 0{content.about.stack.length}
               </span>
-            </motion.div>
+            </div>
 
-            <motion.div
-              variants={staggerContainer}
-              initial="hidden"
-              whileInView="visible"
-              viewport={VIEWPORT_CONFIG}
+            <div
+              data-scroll-fade=""
+              data-scroll-distance="40"
               className="flex flex-wrap items-center gap-3 sm:gap-4"
             >
               {content.about.stack.map((tech) => {
                 const meta = SKILL_META[tech];
                 const TechIcon = meta?.Icon;
                 return (
-                  <motion.div
+                  <div
                     key={tech}
-                    variants={staggerItem}
                     className="flex"
                   >
                     <div
@@ -284,18 +265,15 @@ export const About = ({ content, lang }) => {
                         </h4>
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                 );
               })}
-            </motion.div>
+            </div>
           </div>
 
           {/* Upgraded Location & Availability Card (Homs, Syria) */}
+          <div data-scroll-fade="" data-scroll-distance="44">
           <motion.div
-            variants={fadeUpVariant}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT_CONFIG}
             whileHover={CARD_HOVER}
             onMouseMove={handleCardSpotlight}
             className="surface-card rounded-3xl p-7 sm:p-9 relative"
@@ -334,6 +312,7 @@ export const About = ({ content, lang }) => {
               </div>
             </div>
           </motion.div>
+          </div>
         </div>
       </div>
     </section>

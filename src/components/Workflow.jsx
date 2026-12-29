@@ -123,7 +123,7 @@ export const Workflow = ({ content }) => {
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--gold-accent)]/30 to-transparent" />
       <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
-        <div className="mb-9 max-w-3xl lg:mb-10">
+        <div data-scroll-fade="" data-scroll-distance="44" className="mb-9 max-w-3xl lg:mb-10">
           <div className="mb-4 inline-flex items-center gap-2 text-xs font-bold text-[var(--gold-accent)]">
             <span className="h-px w-8 bg-[var(--gold-accent)]/70" />
             <span>{content.workflow.eyebrow}</span>
@@ -136,7 +136,7 @@ export const Workflow = ({ content }) => {
           </p>
         </div>
 
-        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <div data-scroll-fade="" data-scroll-distance="48" className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <div className="relative space-y-2" role="tablist" aria-label={content.workflow.eyebrow}>
               <div className="absolute bottom-5 top-5 start-[1.15rem] w-px bg-[var(--border-subtle)]" aria-hidden="true" />

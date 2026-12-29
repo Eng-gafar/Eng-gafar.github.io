@@ -7,6 +7,8 @@ import { MotionConfig } from 'framer-motion';
 import { portfolioData } from './data/portfolioData';
 import { portfolioConfig } from './data/portfolioConfig';
 import { Navbar } from './components/Navbar';
+import { ConstellationBackground } from './components/ConstellationBackground';
+import { ScrollFadeEngine } from './components/ScrollFadeEngine';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { Workflow } from './components/Workflow';
@@ -106,7 +108,9 @@ function App() {
         className="relative min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] selection:bg-gold-base/30"
         dir={lang === 'ar' ? 'rtl' : 'ltr'}
       >
-        <div className="relative z-10 xl:ps-20">
+        <ConstellationBackground theme={theme} palette={palette} />
+        <ScrollFadeEngine />
+        <div className="relative z-10">
           <Navbar
             lang={lang}
             setLang={setLang}

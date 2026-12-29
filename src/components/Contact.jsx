@@ -3,12 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, Clock, CheckCircle2 } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { cn } from '../utils/cn';
-import {
-  VIEWPORT_CONFIG,
-  fadeUpVariant,
-  staggerContainer,
-  staggerItem,
-} from '../lib/motion';
 
 export const Contact = ({ content }) => {
   const [selectedType, setSelectedType] = useState(0);
@@ -54,11 +48,9 @@ export const Contact = ({ content }) => {
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
         {/* Heading */}
-        <motion.div
-          variants={fadeUpVariant}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_CONFIG}
+        <div
+          data-scroll-fade=""
+          data-scroll-distance="44"
           className="max-w-3xl mb-14"
         >
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[var(--gold-accent)] mb-4">
@@ -71,19 +63,15 @@ export const Contact = ({ content }) => {
           <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
             {content.contact.subtitle}
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Contact Details Column */}
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT_CONFIG}
+          <div
             className="lg:col-span-5 space-y-4"
           >
-            <motion.a
-              variants={staggerItem}
+            <div data-scroll-fade="" data-scroll-distance="38" data-scroll-delay="0">
+            <a
               href={`mailto:${portfolioData.contactInfo.email}`}
               className="surface-card rounded-2xl p-6 flex items-center gap-5 group hover:-translate-y-0.5"
             >
@@ -98,10 +86,13 @@ export const Contact = ({ content }) => {
                   {portfolioData.contactInfo.email}
                 </p>
               </div>
-            </motion.a>
+            </a>
+            </div>
 
-            <motion.div
-              variants={staggerItem}
+            <div
+              data-scroll-fade=""
+              data-scroll-distance="38"
+              data-scroll-delay="1"
               className="surface-card rounded-2xl p-6 flex items-center gap-5 group"
             >
               <span className="h-12 w-12 shrink-0 rounded-xl bg-gold-base/12 border border-gold-base/30 text-[var(--gold-accent)] flex items-center justify-center">
@@ -115,10 +106,12 @@ export const Contact = ({ content }) => {
                   {portfolioData.contactInfo.phone}
                 </p>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              variants={staggerItem}
+            <div
+              data-scroll-fade=""
+              data-scroll-distance="38"
+              data-scroll-delay="2"
               className="surface-card rounded-2xl p-6 flex items-center gap-5"
             >
               <span className="h-12 w-12 shrink-0 rounded-xl bg-gold-base/12 border border-gold-base/30 text-[var(--gold-accent)] flex items-center justify-center">
@@ -132,24 +125,24 @@ export const Contact = ({ content }) => {
                   {content.contact.locationValue}
                 </p>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              variants={staggerItem}
+            <div
+              data-scroll-fade=""
+              data-scroll-distance="38"
+              data-scroll-delay="3"
               className="p-5 rounded-2xl border border-gold-base/25 bg-gold-base/[0.06] flex items-center gap-3 text-sm text-[var(--gold-accent)] font-medium"
             >
               <Clock size={18} className="shrink-0" />
               <span>{content.contact.responseNote}</span>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
           {/* Inquiry Form Card */}
-          <motion.div
-            variants={fadeUpVariant}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT_CONFIG}
-            custom={0.14}
+          <div
+            data-scroll-fade=""
+            data-scroll-distance="46"
+            data-scroll-delay="1"
             className="lg:col-span-7 surface-card rounded-3xl p-7 sm:p-9"
           >
             <AnimatePresence mode="wait">
@@ -287,7 +280,7 @@ export const Contact = ({ content }) => {
                 </motion.form>
               )}
             </AnimatePresence>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

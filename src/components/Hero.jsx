@@ -1,15 +1,35 @@
 import { useEffect, useRef } from 'react';
+import { ArrowDownLeft, ArrowDownRight, ArrowUpLeft, ArrowUpRight } from 'lucide-react';
 import { portfolioConfig } from '../data/portfolioConfig';
 
 const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
-const fadeBetween = (progress, start, end) => clamp((progress - start) / (end - start));
-const smoothBetween = (progress, start, end) => {
-  const value = fadeBetween(progress, start, end);
-  return value * value * (3 - 2 * value);
+const range = (p, start, end) => clamp((p - start) / (end - start));
+const smoothstep = (p, start, end) => {
+  const t = range(p, start, end);
+  return t * t * (3 - 2 * t);
 };
 
-export const Hero = ({ content, lang }) => {
+const MARQUEE_ITEMS_AR = [
+  'هندسة واجهات أمامية',
+  'تصميم تجارب المستخدم',
+  'موشن تفاعلي سلس',
+  'أنظمة تصميم قابلة للتوسع',
+  'أداء فائق السرعة',
+  'دعم العربية والإنجليزية',
+];
+
+const MARQUEE_ITEMS_EN = [
+  'FRONTEND ENGINEERING',
+  'UI/UX EXPERIENCE DESIGN',
+  '60FPS INTERACTIVE MOTION',
+  'SCALABLE DESIGN SYSTEMS',
+  'HIGH PERFORMANCE WEB',
+  'RTL & LTR PRECISION',
+];
+
+export const Hero = ({ content, lang, onNavigate }) => {
   const stageRef = useRef(null);
+  const isRtl = lang === 'ar';
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -18,120 +38,143 @@ export const Hero = ({ content, lang }) => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion) return undefined;
 
-    const backlight = stage.querySelector('.hero-backlight-motion');
-    const portal = stage.querySelector('.hero-portal-motion');
-    const portrait = stage.querySelector('.hero-portrait-motion');
-    const fog = stage.querySelector('.hero-fog-motion');
-    const fogPlanes = [...stage.querySelectorAll('.hero-fog-plane')];
-    const copy = stage.querySelector('.hero-copy-motion');
-    const chapterTwo = stage.querySelector('.hero-chapter-two-motion');
-    const chapterTwoCaption = chapterTwo?.querySelector('.hero-title');
-    const chapterTwoSub = chapterTwo?.querySelector('.hero-description');
-    const cue = stage.querySelector('.hero-scroll-cue-motion');
-    const about = document.getElementById('about');
-    let currentProgress = 0;
-    let targetProgress = 0;
-    let stageStart = 0;
-    let travel = 1;
-    let frame = 0;
+    // Every animated node here has NO CSS fill-mode animation, so inline transforms/opacity always respond 100%!
+    const badge = stage.querySelector('.hero-scroll-badge');
+    const greeting = stage.querySelector('.hero-scroll-greeting');
+    const displayName = stage.querySelector('.hero-scroll-name');
+    const roleTitle = stage.querySelector('.hero-scroll-role');
+    const description = stage.querySelector('.hero-scroll-desc');
+    const actionsRow = stage.querySelector('.hero-scroll-actions');
+    const statsRow = stage.querySelector('.hero-scroll-stats');
+    const portraitMotion = stage.querySelector('.hero-portrait-motion');
+    const circle = stage.querySelector('.hero-portrait-circle');
+    const orbit = stage.querySelector('.hero-portrait-orbit');
+    const halo = stage.querySelector('.hero-portrait-halo');
+    const cue = stage.querySelector('.hero-scroll-cue');
 
-    const measureStage = () => {
+    let currentP = 0;
+    let targetP = 0;
+    let stageTop = 0;
+    let travel = 1;
+    let rafId = 0;
+    let lastTime = 0;
+
+    const measure = () => {
       const rect = stage.getBoundingClientRect();
-      stageStart = rect.top + window.scrollY;
+      stageTop = rect.top + window.scrollY;
       travel = Math.max(1, stage.offsetHeight - window.innerHeight);
     };
 
-    const updateProgress = () => {
-      targetProgress = clamp((window.scrollY - stageStart) / travel);
+    const updateTarget = () => {
+      targetP = clamp((window.scrollY - stageTop) / travel);
     };
 
-    const paint = () => {
-      currentProgress += (targetProgress - currentProgress) * 0.11;
-      if (Math.abs(targetProgress - currentProgress) < 0.0005) currentProgress = targetProgress;
+    const paint = (now) => {
+      const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 1 / 60;
+      lastTime = now;
 
-      const p = currentProgress;
-      const portalProgress = clamp(p / 0.9);
-      const portraitLiftProgress = smoothBetween(p, 0.12, 0.44);
-      const portraitFadeProgress = fadeBetween(p, 0.44, 0.76);
-      const fogProgress = fadeBetween(p, 0, 0.88);
-      const chapterOneOut = smoothBetween(p, 0.16, 0.34);
-      const chapterTwoIn = smoothBetween(p, 0.28, 0.44);
-      const chapterTwoOut = smoothBetween(p, 0.58, 0.72);
-      const captionIn = smoothBetween(p, 0.28, 0.42);
-      const subIn = smoothBetween(p, 0.30, 0.44);
-      const cueProgress = fadeBetween(p, 0, 0.16);
-      const aboutProgress = smoothBetween(p, 0.72, 0.98);
+      // Frame-rate-independent damping matching ScrollFadeEngine for unified 60/120/144Hz feel
+      const factor = 1 - Math.exp(-10.5 * dt);
+      currentP += (targetP - currentP) * factor;
+      if (Math.abs(targetP - currentP) < 0.0003) currentP = targetP;
 
-      if (backlight) {
-        const progress = fadeBetween(p, 0.56, 0.98);
-        backlight.style.transform = `scale(${1 + 0.34 * p})`;
-        backlight.style.opacity = String(1 - progress);
+      const p = currentP;
+
+      // Staggered kinetic fade-out upward for EVERY text element in the Hero copy column
+      const badgeOut = smoothstep(p, 0.06, 0.42);
+      const greetOut = smoothstep(p, 0.10, 0.46);
+      const nameOut = smoothstep(p, 0.16, 0.56);
+      const roleOut = smoothstep(p, 0.22, 0.64);
+      const descOut = smoothstep(p, 0.28, 0.72);
+      const actionsOut = smoothstep(p, 0.36, 0.80);
+      const statsOut = smoothstep(p, 0.44, 0.90);
+
+      // Expanding & fading circle centered behind portrait
+      const circleExpand = smoothstep(p, 0.0, 0.88);
+      const portraitExit = smoothstep(p, 0.28, 0.96);
+      const cueFade = smoothstep(p, 0.0, 0.15);
+
+      if (badge) {
+        badge.style.transform = `translate3d(0, ${-44 * badgeOut}px, 0)`;
+        badge.style.opacity = String(1 - badgeOut);
       }
-      if (portal) {
-        portal.style.transform = `translate3d(0, ${-18 * portalProgress}px, 0) scale(${1 + 0.28 * portalProgress})`;
-        portal.style.opacity = String(1 - fadeBetween(p, 0.62, 0.96));
+      if (greeting) {
+        greeting.style.transform = `translate3d(0, ${-48 * greetOut}px, 0)`;
+        greeting.style.opacity = String(1 - greetOut);
       }
-      if (portrait) {
-        portrait.style.transform = `translate3d(0, ${-108 * portraitLiftProgress}px, 0) scale(${1 - 0.11 * portraitFadeProgress})`;
-        portrait.style.opacity = String(1 - portraitFadeProgress);
+      if (displayName) {
+        displayName.style.transform = `translate3d(0, ${-64 * nameOut}px, 0) scale(${1 - 0.04 * nameOut})`;
+        displayName.style.opacity = String(1 - nameOut);
       }
-      if (fog) {
-        fog.style.transform = `translate3d(0, ${58 * fogProgress}px, 0) scale(${1 + 0.12 * fogProgress})`;
-        fog.style.opacity = String(1 - 0.72 * fogProgress);
+      if (roleTitle) {
+        roleTitle.style.transform = `translate3d(0, ${-56 * roleOut}px, 0)`;
+        roleTitle.style.opacity = String(1 - roleOut);
       }
-      fogPlanes.forEach((plane, index) => {
-        const horizontalOffset = index === 0 ? -24 : index === 2 ? 28 : 0;
-        plane.style.transform = `translate3d(${horizontalOffset * fogProgress}px, 0, 0)`;
-      });
-      if (copy) {
-        copy.style.transform = `translate3d(0, ${-42 * chapterOneOut}px, 0)`;
-        copy.style.opacity = String(1 - chapterOneOut);
+      if (description) {
+        description.style.transform = `translate3d(0, ${-50 * descOut}px, 0)`;
+        description.style.opacity = String(1 - descOut);
       }
-      if (chapterTwo) {
-        chapterTwo.style.opacity = String(chapterTwoIn * (1 - chapterTwoOut));
-        chapterTwo.style.transform = `translate3d(0, ${(1 - chapterTwoIn) * 22 - chapterTwoOut * 28}px, 0)`;
+      if (actionsRow) {
+        actionsRow.style.transform = `translate3d(0, ${-42 * actionsOut}px, 0)`;
+        actionsRow.style.opacity = String(1 - actionsOut);
       }
-      if (chapterTwoCaption) {
-        chapterTwoCaption.style.transform = `translate3d(0, ${(1 - captionIn) * 8}px, 0)`;
+      if (statsRow) {
+        statsRow.style.transform = `translate3d(0, ${-36 * statsOut}px, 0)`;
+        statsRow.style.opacity = String(1 - statsOut);
       }
-      if (chapterTwoSub) {
-        chapterTwoSub.style.transform = `translate3d(0, ${(1 - subIn) * 10}px, 0)`;
+
+      // Circle expands generously outward while fading smoothly away
+      if (circle) {
+        circle.style.transform = `scale(${1 + 1.45 * circleExpand})`;
+        circle.style.opacity = String(1 - smoothstep(p, 0.15, 0.88));
       }
+      if (orbit) {
+        orbit.style.transform = `rotate(${p * 72}deg) scale(${1 + 1.05 * circleExpand})`;
+        orbit.style.opacity = String(0.72 * (1 - smoothstep(p, 0.12, 0.85)));
+      }
+      if (halo) {
+        halo.style.transform = `scale(${1 + 1.2 * circleExpand})`;
+        halo.style.opacity = String(1 - smoothstep(p, 0.18, 0.92));
+      }
+
+      // Portrait lifts smoothly upward and fades gracefully with the text
+      if (portraitMotion) {
+        portraitMotion.style.transform = `translate3d(0, ${-68 * portraitExit}px, 0) scale(${1 + 0.06 * smoothstep(p, 0, 0.6)})`;
+        portraitMotion.style.opacity = String(1 - portraitExit);
+      }
+
       if (cue) {
-        cue.style.transform = `translate3d(0, ${24 * cueProgress}px, 0)`;
-        cue.style.opacity = String(1 - cueProgress);
-      }
-      if (about) {
-        about.style.setProperty('--hero-about-reveal', String(aboutProgress));
-        about.style.transform = `translate3d(0, ${44 * (1 - aboutProgress)}px, 0) scale(${0.985 + 0.015 * aboutProgress})`;
-        about.style.opacity = String(aboutProgress);
+        cue.style.opacity = String(1 - cueFade);
+        cue.style.transform = `translate3d(0, ${14 * cueFade}px, 0)`;
       }
 
-      if (Math.abs(targetProgress - currentProgress) >= 0.0005) {
-        frame = window.requestAnimationFrame(paint);
+      if (Math.abs(targetP - currentP) >= 0.0003) {
+        rafId = window.requestAnimationFrame(paint);
       } else {
-        frame = 0;
+        rafId = 0;
+        lastTime = 0;
       }
     };
 
     const schedule = () => {
-      if (!frame) frame = window.requestAnimationFrame(paint);
+      if (!rafId) rafId = window.requestAnimationFrame(paint);
     };
 
     const handleScroll = () => {
-      updateProgress();
+      updateTarget();
       schedule();
     };
 
     const handleResize = () => {
-      measureStage();
-      updateProgress();
+      measure();
+      updateTarget();
       schedule();
     };
 
-    measureStage();
-    updateProgress();
-    if (about) about.dataset.heroTransition = 'true';
+    measure();
+    updateTarget();
+    currentP = targetP;
+
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleResize, { passive: true });
     schedule();
@@ -139,77 +182,147 @@ export const Hero = ({ content, lang }) => {
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
-      if (frame) window.cancelAnimationFrame(frame);
-      if (chapterTwo) {
-        chapterTwo.style.removeProperty('transform');
-        chapterTwo.style.removeProperty('opacity');
-      }
-      if (about) {
-        delete about.dataset.heroTransition;
-        about.style.removeProperty('--hero-about-reveal');
-        about.style.removeProperty('transform');
-        about.style.removeProperty('opacity');
-      }
+      if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, []);
 
+  const handleAction = (e, target) => {
+    e.preventDefault();
+    if (onNavigate) {
+      onNavigate(target);
+      return;
+    }
+    document.querySelector(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const PrimaryIcon = isRtl ? ArrowUpLeft : ArrowUpRight;
+  const SecondaryIcon = isRtl ? ArrowDownLeft : ArrowDownRight;
+  const marqueeItems = isRtl ? MARQUEE_ITEMS_AR : MARQUEE_ITEMS_EN;
+
   return (
-    <section ref={stageRef} id="top" className="hero-scroll-stage" aria-label={content.hero.name}>
+    <section
+      ref={stageRef}
+      id="top"
+      className="hero-scroll-stage"
+      aria-label={content.hero.name}
+    >
       <div className="hero-sticky-viewport">
-        <div className="hero-layer hero-base-layer" aria-hidden="true" />
+        {/* Soft transparent studio ambient tint (lets autonomous ConstellationBackground shine through) */}
+        <div className="hero-bg-tint" aria-hidden="true" />
 
-        <div className="hero-layer hero-backlight-entry" aria-hidden="true">
-          <div className="hero-backlight-motion" />
-        </div>
+        <div className="hero-container" dir={isRtl ? 'rtl' : 'ltr'}>
+          {/* Copy Column — mount animation is on wrapper; scroll fade/translate lives on inner nodes */}
+          <div className="hero-copy-entrance">
+            <div className="hero-copy-col">
+              <div className="hero-scroll-node hero-scroll-badge">
+                <div className="hero-badge-pill">
+                  <span className="hero-badge-dot" aria-hidden="true" />
+                  <span>{content.hero.badge}</span>
+                </div>
+              </div>
 
-        <div className="hero-layer hero-portal-entry" aria-hidden="true">
-          <div className="hero-portal-motion">
-            <div className="hero-portal-interior" />
+              <div className="hero-scroll-node hero-scroll-greeting">
+                <p className="hero-greeting">{content.hero.greeting}</p>
+              </div>
+
+              <div className="hero-scroll-node hero-scroll-name">
+                <h1 className="hero-display-name">{content.hero.name}</h1>
+              </div>
+
+              <div className="hero-scroll-node hero-scroll-role">
+                <h2 className="hero-role-title">{content.hero.title}</h2>
+              </div>
+
+              <div className="hero-scroll-node hero-scroll-desc">
+                <p className="hero-description">{content.hero.subtitle}</p>
+              </div>
+
+              <div className="hero-scroll-node hero-scroll-actions">
+                <div className="hero-actions-row">
+                  <a
+                    href="#projects"
+                    onClick={(e) => handleAction(e, '#projects')}
+                    className="hero-btn-primary"
+                  >
+                    <span>{content.hero.primaryCta}</span>
+                    <PrimaryIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  </a>
+                  <a
+                    href="#contact"
+                    onClick={(e) => handleAction(e, '#contact')}
+                    className="hero-btn-secondary"
+                  >
+                    <span>{content.hero.secondaryCta}</span>
+                    <SecondaryIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+
+              {content.hero.stats?.length > 0 && (
+                <div className="hero-scroll-node hero-scroll-stats">
+                  <div className="hero-stats-row">
+                    {content.hero.stats.map((stat) => (
+                      <div key={stat.label} className="hero-stat-item">
+                        <span className="hero-stat-value" dir="ltr">{stat.value}</span>
+                        <span className="hero-stat-label">{stat.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
-        </div>
 
-        <div className="hero-layer hero-portrait-entry">
-          <div className="hero-portrait-motion">
-            <img
-              src="./jaafar-portrait-transparent.png"
-              alt={portfolioConfig.brand.portraitAlt[lang]}
-              width="864"
-              height="1152"
-              fetchPriority="high"
-              decoding="async"
-              className="hero-portrait-image"
-            />
-          </div>
-        </div>
+          {/* Portrait Column — optically centered inside expanding golden circle (NO box!) */}
+          <div className="hero-visual-col">
+            <div className="hero-portrait-stage">
+              <div className="hero-portrait-halo" aria-hidden="true" />
+              <div className="hero-portrait-circle" aria-hidden="true" />
+              <div className="hero-portrait-orbit" aria-hidden="true" />
 
-        <div className="hero-layer hero-fog-entry" aria-hidden="true">
-          <div className="hero-fog-drift">
-            <div className="hero-fog-motion">
-              <div className="hero-fog-plane hero-fog-back" />
-              <div className="hero-fog-plane hero-fog-mid" />
-              <div className="hero-fog-plane hero-fog-front" />
+              <div className="hero-portrait-motion">
+                <img
+                  src="./jaafar-portrait-transparent.png"
+                  alt={portfolioConfig.brand.portraitAlt[lang]}
+                  width="864"
+                  height="1152"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="hero-portrait-image"
+                />
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="hero-layer hero-copy-entry">
-          <div className="hero-copy-motion" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
-            <p className="hero-greeting">{content.hero.greeting}</p>
-            <h1 className="gold-text-gradient">{content.hero.name}</h1>
+        {/* Autonomous Infinite Marquee Ribbon (completely independent of scroll) */}
+        <div className="hero-marquee-wrap" aria-hidden="true" dir="ltr">
+          <div className="hero-marquee-auto-track">
+            <div className="hero-marquee-group">
+              {marqueeItems.map((item, idx) => (
+                <span key={`a-${idx}`} className="hero-marquee-item" dir={isRtl ? 'rtl' : 'ltr'}>
+                  <span>{item}</span>
+                  <span className="hero-marquee-dot">✦</span>
+                </span>
+              ))}
+            </div>
+            <div className="hero-marquee-group" aria-hidden="true">
+              {marqueeItems.map((item, idx) => (
+                <span key={`b-${idx}`} className="hero-marquee-item" dir={isRtl ? 'rtl' : 'ltr'}>
+                  <span>{item}</span>
+                  <span className="hero-marquee-dot">✦</span>
+                </span>
+              ))}
+            </div>
           </div>
         </div>
 
-        <div className="hero-layer hero-chapter-two-entry">
-          <div className="hero-chapter-two-motion" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
-            <p className="hero-title">{content.hero.title}</p>
-            <p className="hero-description">{content.hero.subtitle}</p>
-          </div>
-        </div>
-
-        <div className="hero-layer hero-cue-entry">
-          <div className="hero-scroll-cue-motion" aria-hidden="true">
+        {/* Subtle Scroll Indicator */}
+        <div className="hero-scroll-cue" aria-hidden="true">
+          <span className="hero-scroll-label">{content.hero.scrollHint}</span>
+          <span className="hero-scroll-track">
             <span className="hero-scroll-line" />
-          </div>
+          </span>
         </div>
       </div>
     </section>

@@ -1,8 +1,6 @@
-import { motion } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { portfolioConfig } from '../data/portfolioConfig';
-import { VIEWPORT_CONFIG, fadeUpVariant } from '../lib/motion';
 
 const SocialIcons = {
   facebook: (props) => (
@@ -73,11 +71,9 @@ export const Footer = ({ content, lang, onNavigate }) => {
   return (
     <footer className="relative bg-[var(--bg-surface-alt)] border-t border-[var(--border-subtle)] pt-16 pb-10 overflow-hidden">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <motion.div
-          variants={fadeUpVariant}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_CONFIG}
+        <div
+          data-scroll-fade="footer"
+          data-scroll-distance="36"
           className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[var(--border-subtle)]"
         >
           {/* Brand Column */}
@@ -157,7 +153,7 @@ export const Footer = ({ content, lang, onNavigate }) => {
               })}
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">

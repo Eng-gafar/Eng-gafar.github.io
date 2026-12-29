@@ -1,7 +1,5 @@
-import { motion } from 'framer-motion';
 import { ArrowUpRight, ArrowUpLeft } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
-import { EASE_LUXURY, VIEWPORT_CONFIG, fadeUpVariant } from '../utils/motion';
 
 export const Projects = ({ content, lang, onSelectProject }) => {
   const isRtl = lang === 'ar';
@@ -41,11 +39,9 @@ export const Projects = ({ content, lang, onSelectProject }) => {
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         {/* Header */}
-        <motion.div
-          variants={fadeUpVariant}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_CONFIG}
+        <div
+          data-scroll-fade=""
+          data-scroll-distance="44"
           className="max-w-2xl mb-14"
         >
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[var(--gold-accent)] mb-4">
@@ -58,22 +54,16 @@ export const Projects = ({ content, lang, onSelectProject }) => {
           <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
             {content.projects.subtitle}
           </p>
-        </motion.div>
+        </div>
 
         {/* Clean Template Grid (ready for duplicating project items in portfolioData.js) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
           {portfolioData.projectsList.map((project, index) => (
-            <motion.article
+            <article
               key={project.id}
-              initial={{ opacity: 0, y: 56, scale: 0.94, rotateX: 9 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
-              viewport={VIEWPORT_CONFIG}
-              transition={{
-                duration: 0.82,
-                delay: Math.min(index * 0.11, 0.33),
-                ease: EASE_LUXURY,
-              }}
-              style={{ transformPerspective: 1100, transformOrigin: '50% 100%' }}
+              data-scroll-fade=""
+              data-scroll-distance="48"
+              data-scroll-delay={String(index % 3)}
               onClick={() => onSelectProject(project)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
@@ -147,7 +137,7 @@ export const Projects = ({ content, lang, onSelectProject }) => {
                 </div>
               </div>
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>

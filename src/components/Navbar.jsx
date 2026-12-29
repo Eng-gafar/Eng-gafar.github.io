@@ -23,21 +23,64 @@ export const Navbar = ({ lang, setLang, theme, toggleTheme, content, onNavigate 
   );
 
   useEffect(() => {
-    if (!('IntersectionObserver' in window)) return undefined;
+    const getLayoutTop = (el) => {
+      let top = 0;
+      let node = el;
+      while (node) {
+        top += node.offsetTop;
+        node = node.offsetParent;
+      }
+      return top;
+    };
+
     const sections = navItems
-      .map((item) => ({ item, element: document.querySelector(item.href) }))
+      .map((item) => ({ key: item.key, element: document.querySelector(item.href) }))
       .filter(({ element }) => element);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActiveKey(visible.target.id);
-      },
-      { rootMargin: '-28% 0px -58% 0px', threshold: [0, 0.1, 0.25, 0.5] }
-    );
-    sections.forEach(({ element }) => observer.observe(element));
-    return () => observer.disconnect();
+
+    if (!sections.length) return undefined;
+
+    let rafId = 0;
+    const updateActive = () => {
+      rafId = 0;
+      const scrollY = window.scrollY;
+      const vh = window.innerHeight;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
+
+      // Pin final nav item cleanly when at the bottom of the page
+      if (maxScroll > 0 && scrollY >= maxScroll - 40) {
+        setActiveKey(sections[sections.length - 1].key);
+        return;
+      }
+
+      // Deterministic probe line in the natural upper-middle reading zone below the fixed navbar
+      const probeY = scrollY + Math.min(260, vh * 0.34);
+      let current = sections[0].key;
+
+      for (let i = 0; i < sections.length; i++) {
+        const top = getLayoutTop(sections[i].element);
+        if (top <= probeY) {
+          current = sections[i].key;
+        } else {
+          break;
+        }
+      }
+
+      setActiveKey((prev) => (prev === current ? prev : current));
+    };
+
+    const schedule = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateActive);
+    };
+
+    updateActive();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, [navItems]);
 
   const handleLinkClick = (e, item) => {
